@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "end to end bi baraa"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "17d36f3c-8aec-49ee-9042-758ad884ad6f"
+  }
+}
