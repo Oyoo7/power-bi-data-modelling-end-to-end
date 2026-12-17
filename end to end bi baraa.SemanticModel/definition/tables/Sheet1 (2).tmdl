@@ -1,0 +1,53 @@
+table 'Sheet1 (2)'
+	lineageTag: 6b335d5f-ffcf-47c6-9c79-51b38ba6e93f
+
+	column Column1
+		dataType: string
+		lineageTag: 4fd22a94-8202-4bc9-8657-241d07f97d3b
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: da845853-6e03-40a6-84dd-97b575ecc0d7
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 960ed663-8083-4da9-8955-2a5b08702ea8
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: bca58966-97d0-4bd0-a57d-43783839a754
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 1198c5f4-3ba2-4e1e-85d6-f8bab660f2f4
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sheet1 (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data]
+				in
+				    Sheet1_Sheet
+

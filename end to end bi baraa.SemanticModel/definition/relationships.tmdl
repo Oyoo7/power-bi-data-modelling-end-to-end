@@ -1,0 +1,41 @@
+relationship 507d29ec-08af-4b31-937c-ad70ff93ff7b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CAMPAIGN_LOG.StartDate
+	toColumn: LocalDateTable_5e1d4426-a06b-4dda-ab2d-a304962aa491.Date
+
+relationship b436aa62-470c-41cf-a78e-2b75f11f2c30
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CAMPAIGN_LOG.EndDate
+	toColumn: LocalDateTable_70c4fd11-1b75-49a7-9e92-fcd56a4b1887.Date
+
+relationship 2af27e2b-1b1e-41ff-8475-e77126e12a78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CAMPAIGN_LOG.Date
+	toColumn: LocalDateTable_26dae7ad-32da-4df3-aa9f-9702317f80b1.Date
+
+relationship 77b59dd1-d24d-4d40-85fb-583298593d06
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'exchange_rates (2)'.Date
+	toColumn: LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d.Date
+
+relationship 03c4e88b-44e9-4846-be0a-18b5caae170d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'INVOICES (2)'.InvoiceDate
+	toColumn: LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf.Date
+
+relationship AutoDetected_a25d66af-86b2-4062-ad9a-1bd0a83236bd
+	fromColumn: 'customer_contacts (2)'.CustomerID
+	toColumn: 'CUST_MASTER (2)'.CustomerID
+
+relationship AutoDetected_40d9d718-bf07-42d6-88a7-11b83b713a07
+	fromColumn: 'INVOICES (2)'.CustomerName
+	toColumn: 'CUST_MASTER (2)'.CustomerName
+
+relationship AutoDetected_413a191f-08da-4728-a3bc-39973c334d3b
+	fromColumn: 'CUST_MASTER (2)'.AddressID
+	toColumn: 'Address (2)'.AddressID
+
+relationship AutoDetected_6f2b5d82-7f25-4f1c-a0c1-10d524ffb312
+	fromColumn: 'order_line_items (2)'.OrderID
+	toColumn: 'INVOICES (2)'.OrderID
+

@@ -1,0 +1,49 @@
+table 'customer_contacts (2)'
+	lineageTag: 7630a01b-c702-416e-b093-7115d715d9e7
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 59284044-79e7-4929-a881-c3aeada4afeb
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactName
+		dataType: string
+		lineageTag: 8473a778-af50-4ba7-bbe7-ede61c3fdc8a
+		summarizeBy: none
+		sourceColumn: ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 53b9c33c-c525-4a86-b076-fe72c313139f
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPrimary
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8524cc2e-981a-4908-938a-d7f865839899
+		summarizeBy: none
+		sourceColumn: IsPrimary
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'customer_contacts (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    customer_contacts_Sheet = Source{[Item="customer_contacts",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(customer_contacts_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"ContactName", type text}, {"Email", type text}, {"IsPrimary", type logical}})
+				in
+				    #"Changed Type"
+

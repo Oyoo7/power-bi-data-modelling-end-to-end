@@ -1,0 +1,133 @@
+table 'ORDERS_2025 (2)'
+	lineageTag: ded5bd35-0201-4dd1-bdf4-81630faf4f63
+
+	column Column1
+		dataType: string
+		lineageTag: 18c63d3b-9d8c-4083-8410-72a1585e952e
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 1c4e593d-13eb-44b2-bc46-fdcac286b756
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 5d5c0d3f-67bf-45c8-aa98-7db0744be66a
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: c8fc844c-55e1-4e2e-b013-2ffca2df5708
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: c5507221-3b85-4f3a-b542-c5f7aa9b25e7
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column6
+		dataType: string
+		lineageTag: 9777b0d0-f286-4cc0-b659-bf8f8abcae21
+		summarizeBy: none
+		sourceColumn: Column6
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column7
+		dataType: string
+		lineageTag: e5ea4fc6-4e83-4b84-b0f4-4b2158be77a8
+		summarizeBy: none
+		sourceColumn: Column7
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column8
+		dataType: string
+		lineageTag: e02402e4-d4bf-4950-8a2c-58c18a35eabb
+		summarizeBy: none
+		sourceColumn: Column8
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column9
+		dataType: string
+		lineageTag: 38e83b0d-c34d-4826-a2b7-eb46abcc079a
+		summarizeBy: none
+		sourceColumn: Column9
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column10
+		dataType: string
+		lineageTag: b7ef3a71-3e5a-4b55-8014-e036a8fdbd0c
+		summarizeBy: none
+		sourceColumn: Column10
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column11
+		dataType: string
+		lineageTag: 0050e281-023b-4526-ab8f-a794c9fe5cd4
+		summarizeBy: none
+		sourceColumn: Column11
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column12
+		dataType: string
+		lineageTag: c1dd6b3b-e9cf-43f0-9b63-ccf02d4b6646
+		summarizeBy: none
+		sourceColumn: Column12
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column13
+		dataType: string
+		lineageTag: 337159eb-1a3a-4297-b488-2e0d503ea3af
+		summarizeBy: none
+		sourceColumn: Column13
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column14
+		dataType: string
+		lineageTag: a09a320e-7269-4f4f-9bbb-fe0970d3b17f
+		summarizeBy: none
+		sourceColumn: Column14
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column15
+		dataType: string
+		lineageTag: 36a59ca6-1cfb-4008-978e-fd346c73d745
+		summarizeBy: none
+		sourceColumn: Column15
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ORDERS_2025 (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    ORDERS_2025_Sheet = Source{[Item="ORDERS_2025",Kind="Sheet"]}[Data]
+				in
+				    ORDERS_2025_Sheet
+

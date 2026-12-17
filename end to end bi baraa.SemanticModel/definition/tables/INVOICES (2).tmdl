@@ -1,0 +1,65 @@
+table 'INVOICES (2)'
+	lineageTag: 76922a2a-5344-431f-8a16-ebfb6cf3006e
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 1b0af362-cc20-488d-ab9c-19b45fab5808
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: 0926f8f1-4bfd-40c3-8159-4fcd4342ea55
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 5e198cd5-96a4-4a4a-be99-b4c5ae3412a4
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0022a49-8175-48d3-a56f-2f92c7fa76ad
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		variation Variation
+			isDefault
+			relationship: 03c4e88b-44e9-4846-be0a-18b5caae170d
+			defaultHierarchy: LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Amount
+		dataType: double
+		lineageTag: 5cb27dc8-118d-4246-a58d-1634df074342
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'INVOICES (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    INVOICES_Sheet = Source{[Item="INVOICES",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(INVOICES_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"InvoiceID", type text}, {"OrderID", type text}, {"CustomerName", type text}, {"InvoiceDate", type date}, {"Amount", type number}})
+				in
+				    #"Changed Type"
+

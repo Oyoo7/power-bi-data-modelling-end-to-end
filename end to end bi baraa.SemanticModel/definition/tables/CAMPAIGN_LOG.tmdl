@@ -1,0 +1,120 @@
+table CAMPAIGN_LOG
+	lineageTag: 87b651d4-e667-47e3-8ca9-6acfdc1e26f5
+
+	column CampaignName
+		dataType: string
+		lineageTag: f38544ca-2a19-4bc9-beaa-0f495b0bdb72
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 7e8177b0-e189-4437-ad7e-b3a5c76e1876
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: da74ea54-f27a-43f0-9a31-db7f934cfe2e
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 507d29ec-08af-4b31-937c-ad70ff93ff7b
+			defaultHierarchy: LocalDateTable_5e1d4426-a06b-4dda-ab2d-a304962aa491.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce949481-4d72-4f40-9215-e7c2f87d242d
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: b436aa62-470c-41cf-a78e-2b75f11f2c30
+			defaultHierarchy: LocalDateTable_70c4fd11-1b75-49a7-9e92-fcd56a4b1887.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Budget
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dc4b4e0-a187-4644-98f9-cd31bfc6906b
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb99e4ce-8ea2-4ffa-9dd7-e2de1704d646
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 2af27e2b-1b1e-41ff-8475-e77126e12a78
+			defaultHierarchy: LocalDateTable_26dae7ad-32da-4df3-aa9f-9702317f80b1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 56343dfa-550f-4368-ae4a-5c0065563c12
+		summarizeBy: sum
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c8f1454-25ee-469c-aeb6-eb50dc8cc103
+		summarizeBy: sum
+		sourceColumn: Clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spend
+		dataType: double
+		lineageTag: d3f7fe02-08b6-4ba8-b32c-649afadefc86
+		summarizeBy: sum
+		sourceColumn: Spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CAMPAIGN_LOG = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    CAMPAIGN_LOG_Sheet = Source{[Item="CAMPAIGN_LOG",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(CAMPAIGN_LOG_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CampaignName", type text}, {"Channel", type text}, {"StartDate", type date}, {"EndDate", type date}, {"Budget", Int64.Type}, {"Date", type date}, {"Impressions", Int64.Type}, {"Clicks", Int64.Type}, {"Spend", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

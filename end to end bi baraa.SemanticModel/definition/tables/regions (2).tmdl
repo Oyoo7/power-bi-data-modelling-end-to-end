@@ -1,0 +1,21 @@
+table 'regions (2)'
+	lineageTag: dd9572dc-6d79-409e-912f-2a974b88062c
+
+	column Column1
+		dataType: string
+		lineageTag: 5c81b3b4-e285-46f9-ae10-c5c692bc86d3
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'regions (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    regions_Sheet = Source{[Item="regions",Kind="Sheet"]}[Data]
+				in
+				    regions_Sheet
+

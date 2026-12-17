@@ -1,0 +1,53 @@
+table 'payments (2)'
+	lineageTag: 39c904b7-7dcb-4e79-bd45-fc30a6ac0ec1
+
+	column Column1
+		dataType: string
+		lineageTag: 35dde449-28ab-4ea3-97f8-2771ef946878
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 88ab5297-162e-4164-8162-6b1f878d2b12
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 71388a6f-ac5f-470c-bc37-84023e9d138f
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: 4968cea6-5ffb-42ab-b61a-2502515bb673
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 078656b2-4729-4941-8ee8-fee298db8350
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'payments (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    payments_Sheet = Source{[Item="payments",Kind="Sheet"]}[Data]
+				in
+				    payments_Sheet
+

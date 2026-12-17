@@ -1,0 +1,49 @@
+table 'exchange_rates (2)'
+	lineageTag: 904f0bc8-be17-4a46-8923-57c869dcadb0
+
+	column Currency
+		dataType: string
+		lineageTag: 8971a6b2-69dd-4ae4-abf7-d51dae249f9f
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rate
+		dataType: double
+		lineageTag: 5d5e8e1c-96bd-4a6d-90d5-cbc1e6441b22
+		summarizeBy: sum
+		sourceColumn: Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65de8dae-2cf8-43dc-bd6c-f56439031eed
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 77b59dd1-d24d-4d40-85fb-583298593d06
+			defaultHierarchy: LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'exchange_rates (2)' = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    exchange_rates_Sheet = Source{[Item="exchange_rates",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(exchange_rates_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Currency", type text}, {"Rate", type number}, {"Date", type date}})
+				in
+				    #"Changed Type"
+
