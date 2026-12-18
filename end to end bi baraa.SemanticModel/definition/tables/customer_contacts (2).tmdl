@@ -43,7 +43,12 @@ table 'customer_contacts (2)'
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
 				    customer_contacts_Sheet = Source{[Item="customer_contacts",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(customer_contacts_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"ContactName", type text}, {"Email", type text}, {"IsPrimary", type logical}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"ContactName", type text}, {"Email", type text}, {"IsPrimary", type logical}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([IsPrimary] = true))
 				in
-				    #"Changed Type"
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

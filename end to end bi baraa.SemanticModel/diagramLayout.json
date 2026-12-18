@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 618.33332061767578,
         "y": 0
       },
       "nodes": [
@@ -19,12 +19,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 385.19266796842908,
-            "y": -50
+            "x": 896.69266796842908,
+            "y": 744.5
           },
           "nodeIndex": "Address (2)",
           "nodeLineageTag": "c625a522-be55-479b-afd9-131bfa34827e",
@@ -32,7 +32,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
@@ -45,12 +45,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 1297.3191890308508,
-            "y": 225.65472156511532
+            "x": 1395.8191890308508,
+            "y": 802.65472156511532
           },
           "nodeIndex": "cities (2)",
           "nodeLineageTag": "870fe7bd-6e73-4dbb-b077-08174364ffc1",
@@ -58,25 +58,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 337.030279106672,
-            "y": 153.36132984764532
-          },
-          "nodeIndex": "CUST_MASTER (2)",
-          "nodeLineageTag": "f1d1594a-bb0e-4cdf-9718-ac38c2d95b39",
-          "size": {
-            "height": 272,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 50,
-            "y": 353.30944313023059
+            "x": 906,
+            "y": 922.80944313023065
           },
           "nodeIndex": "customer_contacts (2)",
           "nodeLineageTag": "7630a01b-c702-416e-b093-7115d715d9e7",
@@ -84,7 +71,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
@@ -97,7 +84,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 6
         },
         {
           "location": {
@@ -110,7 +97,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         },
         {
           "location": {
@@ -123,7 +110,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 8
         },
         {
           "location": {
@@ -136,7 +123,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 9
         },
         {
           "location": {
@@ -149,7 +136,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 10
         },
         {
           "location": {
@@ -162,7 +149,7 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 11
         },
         {
           "location": {
@@ -175,7 +162,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 12
         },
         {
           "location": {
@@ -188,7 +175,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 13
         },
         {
           "location": {
@@ -201,7 +188,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 14
         },
         {
           "location": {
@@ -214,12 +201,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 15
         },
         {
           "location": {
-            "x": 3853.3191890308508,
-            "y": 237.65472156511532
+            "x": 1410.3191890308508,
+            "y": 959.15472156511532
           },
           "nodeIndex": "regions (2)",
           "nodeLineageTag": "dd9572dc-6d79-409e-912f-2a974b88062c",
@@ -227,7 +214,7 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 16
         },
         {
           "location": {
@@ -240,7 +227,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 17
         },
         {
           "location": {
@@ -253,7 +240,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 18
         },
         {
           "location": {
@@ -266,7 +253,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 19
         },
         {
           "location": {
@@ -279,7 +266,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 20
         },
         {
           "location": {
@@ -292,12 +279,12 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 21
         },
         {
           "location": {
-            "x": 5557.3191890308508,
-            "y": 213.65472156511532
+            "x": 1170.3191890308508,
+            "y": 952.15472156511532
           },
           "nodeIndex": "user_details (2)",
           "nodeLineageTag": "5ca10d33-c466-4111-a677-f76f335894c6",
@@ -305,11 +292,23 @@
             "height": 152,
             "width": 234
           },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 1148.030279106672,
+            "y": 675.36132984764527
+          },
+          "nodeIndex": "dim_customer",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 30,
+      "zoomValue": 40,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

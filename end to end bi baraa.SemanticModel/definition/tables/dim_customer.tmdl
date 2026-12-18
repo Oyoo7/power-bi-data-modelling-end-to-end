@@ -1,0 +1,133 @@
+table dim_customer
+	lineageTag: f1d1594a-bb0e-4cdf-9718-ac38c2d95b39
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8901a8b6-e2e0-4b28-a335-bdd4bdcf3882
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 2bb8d187-944c-4333-a375-ba15ed561afe
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 6344852c-13f2-43d9-b1b9-80fbd323d611
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fb9e7fc-02b9-4405-8a15-c8bb164400c7
+		summarizeBy: none
+		sourceColumn: AddressID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountManager
+		dataType: string
+		lineageTag: e5b0ff69-777a-4384-923f-05513d85a467
+		summarizeBy: none
+		sourceColumn: AccountManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: string
+		lineageTag: 23fef47f-73ee-4188-9ba5-6441113eb44e
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column hash_key
+		dataType: string
+		lineageTag: 180bc41e-2aa1-4cd6-8ee0-00a164934ea2
+		summarizeBy: none
+		sourceColumn: hash_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_id
+		dataType: string
+		lineageTag: b0513cfe-790d-4fe4-a313-767833ecba18
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_contacts (2).ContactName'
+		dataType: string
+		lineageTag: 92fccf3f-41c4-4683-aa53-8ef3a540b565
+		summarizeBy: none
+		sourceColumn: customer_contacts (2).ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_contacts (2).Email'
+		dataType: string
+		lineageTag: 84de9cd6-ce40-4139-b438-41643559b4ea
+		summarizeBy: none
+		sourceColumn: customer_contacts (2).Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_contacts (2).IsPrimary'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8914c720-30d7-4aa6-a977-7a83699bfb28
+		summarizeBy: none
+		sourceColumn: customer_contacts (2).IsPrimary
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'user_details (2).CreditLimit'
+		dataType: int64
+		formatString: 0
+		lineageTag: f0ac65da-4bb8-4928-928d-0878563f688f
+		summarizeBy: sum
+		sourceColumn: user_details (2).CreditLimit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'user_details (2).Phone'
+		dataType: string
+		lineageTag: 599dff64-324e-46d9-a979-af628c841243
+		summarizeBy: none
+		sourceColumn: user_details (2).Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		queryGroup: 02_dimension
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+				    CUST_MASTER_Sheet = Source{[Item="CUST_MASTER",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(CUST_MASTER_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", Int64.Type}, {"CustomerName", type text}, {"Segment", type text}, {"AddressID", Int64.Type}, {"AccountManager", type text}, {"PaymentTerms", type text}, {"hash_key", type text}, {"source_id", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([CustomerID] <> 9999)),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"CustomerID"}, #"customer_contacts (2)", {"CustomerID"}, "customer_contacts (2)", JoinKind.LeftOuter),
+				    #"Expanded customer_contacts (2)" = Table.ExpandTableColumn(#"Merged Queries", "customer_contacts (2)", {"ContactName", "Email", "IsPrimary"}, {"customer_contacts (2).ContactName", "customer_contacts (2).Email", "customer_contacts (2).IsPrimary"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Expanded customer_contacts (2)", each true),
+				    #"Merged Queries1" = Table.NestedJoin(#"Filtered Rows1", {"CustomerID"}, #"user_details (2)", {"UserID"}, "user_details (2)", JoinKind.LeftOuter),
+				    #"Expanded user_details (2)" = Table.ExpandTableColumn(#"Merged Queries1", "user_details (2)", {"CreditLimit", "Phone"}, {"user_details (2).CreditLimit", "user_details (2).Phone"})
+				in
+				    #"Expanded user_details (2)"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

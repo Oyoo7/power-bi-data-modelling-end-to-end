@@ -25,17 +25,23 @@ relationship 03c4e88b-44e9-4846-be0a-18b5caae170d
 
 relationship AutoDetected_a25d66af-86b2-4062-ad9a-1bd0a83236bd
 	fromColumn: 'customer_contacts (2)'.CustomerID
-	toColumn: 'CUST_MASTER (2)'.CustomerID
+	toColumn: dim_customer.CustomerID
 
 relationship AutoDetected_40d9d718-bf07-42d6-88a7-11b83b713a07
 	fromColumn: 'INVOICES (2)'.CustomerName
-	toColumn: 'CUST_MASTER (2)'.CustomerName
+	toColumn: dim_customer.CustomerName
 
 relationship AutoDetected_413a191f-08da-4728-a3bc-39973c334d3b
-	fromColumn: 'CUST_MASTER (2)'.AddressID
+	fromColumn: dim_customer.AddressID
 	toColumn: 'Address (2)'.AddressID
 
 relationship AutoDetected_6f2b5d82-7f25-4f1c-a0c1-10d524ffb312
 	fromColumn: 'order_line_items (2)'.OrderID
 	toColumn: 'INVOICES (2)'.OrderID
+
+relationship AutoDetected_04800a69-400f-4b09-a3cf-b2b6a9dff16d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'user_details (2)'.Phone
+	toColumn: dim_customer.'user_details (2).Phone'
 
