@@ -1,111 +1,110 @@
 table dim_customer
 	lineageTag: f1d1594a-bb0e-4cdf-9718-ac38c2d95b39
 
-	column CustomerID
+	column customer_id
 		dataType: int64
 		formatString: 0
 		lineageTag: 8901a8b6-e2e0-4b28-a335-bdd4bdcf3882
 		summarizeBy: none
-		sourceColumn: CustomerID
+		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column CustomerName
+	column customer_name
 		dataType: string
 		lineageTag: 2bb8d187-944c-4333-a375-ba15ed561afe
 		summarizeBy: none
-		sourceColumn: CustomerName
+		sourceColumn: customer_name
 
 		annotation SummarizationSetBy = Automatic
 
-	column Segment
+	column segment
 		dataType: string
 		lineageTag: 6344852c-13f2-43d9-b1b9-80fbd323d611
 		summarizeBy: none
-		sourceColumn: Segment
+		sourceColumn: segment
 
 		annotation SummarizationSetBy = Automatic
 
-	column AddressID
+	column address_id
 		dataType: int64
 		formatString: 0
 		lineageTag: 4fb9e7fc-02b9-4405-8a15-c8bb164400c7
 		summarizeBy: none
-		sourceColumn: AddressID
+		sourceColumn: address_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column AccountManager
+	column account_manager
 		dataType: string
 		lineageTag: e5b0ff69-777a-4384-923f-05513d85a467
 		summarizeBy: none
-		sourceColumn: AccountManager
+		sourceColumn: account_manager
 
 		annotation SummarizationSetBy = Automatic
 
-	column PaymentTerms
+	column payment_terms
 		dataType: string
 		lineageTag: 23fef47f-73ee-4188-9ba5-6441113eb44e
 		summarizeBy: none
-		sourceColumn: PaymentTerms
+		sourceColumn: payment_terms
 
 		annotation SummarizationSetBy = Automatic
 
-	column hash_key
-		dataType: string
-		lineageTag: 180bc41e-2aa1-4cd6-8ee0-00a164934ea2
-		summarizeBy: none
-		sourceColumn: hash_key
-
-		annotation SummarizationSetBy = Automatic
-
-	column source_id
-		dataType: string
-		lineageTag: b0513cfe-790d-4fe4-a313-767833ecba18
-		summarizeBy: none
-		sourceColumn: source_id
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'customer_contacts (2).ContactName'
+	column contact_name
 		dataType: string
 		lineageTag: 92fccf3f-41c4-4683-aa53-8ef3a540b565
 		summarizeBy: none
-		sourceColumn: customer_contacts (2).ContactName
+		sourceColumn: contact_name
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'customer_contacts (2).Email'
+	column contact_email
 		dataType: string
 		lineageTag: 84de9cd6-ce40-4139-b438-41643559b4ea
 		summarizeBy: none
-		sourceColumn: customer_contacts (2).Email
+		sourceColumn: contact_email
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'customer_contacts (2).IsPrimary'
-		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 8914c720-30d7-4aa6-a977-7a83699bfb28
-		summarizeBy: none
-		sourceColumn: customer_contacts (2).IsPrimary
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'user_details (2).CreditLimit'
+	column credit_limit
 		dataType: int64
 		formatString: 0
 		lineageTag: f0ac65da-4bb8-4928-928d-0878563f688f
-		summarizeBy: sum
-		sourceColumn: user_details (2).CreditLimit
+		summarizeBy: none
+		sourceColumn: credit_limit
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'user_details (2).Phone'
+	column phone_details
 		dataType: string
 		lineageTag: 599dff64-324e-46d9-a979-af628c841243
 		summarizeBy: none
-		sourceColumn: user_details (2).Phone
+		sourceColumn: phone_details
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_street
+		dataType: string
+		lineageTag: 7c5cdc02-1455-4f47-b122-6c484b18bade
+		summarizeBy: none
+		sourceColumn: address_street
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_name
+		dataType: string
+		lineageTag: 5b3765a6-d5bd-4f57-adc5-104f699dd1e3
+		summarizeBy: none
+		sourceColumn: city_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 03c07b34-c1de-4be5-8f69-e4b0d35a5209
+		summarizeBy: none
+		sourceColumn: region_name
 
 		annotation SummarizationSetBy = Automatic
 
@@ -123,9 +122,20 @@ table dim_customer
 				    #"Expanded customer_contacts (2)" = Table.ExpandTableColumn(#"Merged Queries", "customer_contacts (2)", {"ContactName", "Email", "IsPrimary"}, {"customer_contacts (2).ContactName", "customer_contacts (2).Email", "customer_contacts (2).IsPrimary"}),
 				    #"Filtered Rows1" = Table.SelectRows(#"Expanded customer_contacts (2)", each true),
 				    #"Merged Queries1" = Table.NestedJoin(#"Filtered Rows1", {"CustomerID"}, #"user_details (2)", {"UserID"}, "user_details (2)", JoinKind.LeftOuter),
-				    #"Expanded user_details (2)" = Table.ExpandTableColumn(#"Merged Queries1", "user_details (2)", {"CreditLimit", "Phone"}, {"user_details (2).CreditLimit", "user_details (2).Phone"})
+				    #"Expanded user_details (2)" = Table.ExpandTableColumn(#"Merged Queries1", "user_details (2)", {"CreditLimit", "Phone"}, {"user_details (2).CreditLimit", "user_details (2).Phone"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded user_details (2)",{{"CustomerID", "customer_id"}, {"CustomerName", "customer_name"}, {"Segment", "segment"}, {"AddressID", "address_id"}, {"AccountManager", "account_manager"}, {"PaymentTerms", "payment_terms"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"hash_key", "source_id"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"customer_contacts (2).ContactName", "contact_name"}, {"customer_contacts (2).Email", "contact_email"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"customer_contacts (2).IsPrimary"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns1",{{"user_details (2).CreditLimit", "credit_limit"}, {"user_details (2).Phone", "phone_details"}}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Renamed Columns2", {"address_id"}, #"Address (2)", {"AddressID"}, "Address (2)", JoinKind.LeftOuter),
+				    #"Expanded Address (2)" = Table.ExpandTableColumn(#"Merged Queries2", "Address (2)", {"Street", "CityName"}, {"Address (2).Street", "Address (2).CityName"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded Address (2)",{{"Address (2).Street", "address_street"}, {"Address (2).CityName", "city_name"}}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Renamed Columns3", {"city_name"}, #"cities (2)", {"CityName"}, "cities (2)", JoinKind.LeftOuter),
+				    #"Expanded cities (2)" = Table.ExpandTableColumn(#"Merged Queries3", "cities (2)", {"RegionName"}, {"cities (2).RegionName"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Expanded cities (2)",{{"cities (2).RegionName", "region_name"}})
 				in
-				    #"Expanded user_details (2)"
+				    #"Renamed Columns4"
 
 	annotation PBI_NavigationStepName = Navigation
 

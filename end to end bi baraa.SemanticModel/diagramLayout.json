@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 618.33332061767578,
+        "x": 328.33332061767578,
         "y": 0
       },
       "nodes": [
@@ -23,19 +23,6 @@
         },
         {
           "location": {
-            "x": 896.69266796842908,
-            "y": 744.5
-          },
-          "nodeIndex": "Address (2)",
-          "nodeLineageTag": "c625a522-be55-479b-afd9-131bfa34827e",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 2
-        },
-        {
-          "location": {
             "x": 1013.3191890308509,
             "y": 225.65472156511532
           },
@@ -46,32 +33,6 @@
             "width": 234
           },
           "zIndex": 3
-        },
-        {
-          "location": {
-            "x": 1395.8191890308508,
-            "y": 802.65472156511532
-          },
-          "nodeIndex": "cities (2)",
-          "nodeLineageTag": "870fe7bd-6e73-4dbb-b077-08174364ffc1",
-          "size": {
-            "height": 128,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 906,
-            "y": 922.80944313023065
-          },
-          "nodeIndex": "customer_contacts (2)",
-          "nodeLineageTag": "7630a01b-c702-416e-b093-7115d715d9e7",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 5
         },
         {
           "location": {
@@ -205,19 +166,6 @@
         },
         {
           "location": {
-            "x": 1410.3191890308508,
-            "y": 959.15472156511532
-          },
-          "nodeIndex": "regions (2)",
-          "nodeLineageTag": "dd9572dc-6d79-409e-912f-2a974b88062c",
-          "size": {
-            "height": 104,
-            "width": 234
-          },
-          "zIndex": 16
-        },
-        {
-          "location": {
             "x": 4137.3191890308508,
             "y": 225.65472156511532
           },
@@ -280,19 +228,6 @@
             "width": 234
           },
           "zIndex": 21
-        },
-        {
-          "location": {
-            "x": 1170.3191890308508,
-            "y": 952.15472156511532
-          },
-          "nodeIndex": "user_details (2)",
-          "nodeLineageTag": "5ca10d33-c466-4111-a677-f76f335894c6",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
-          "zIndex": 22
         },
         {
           "location": {

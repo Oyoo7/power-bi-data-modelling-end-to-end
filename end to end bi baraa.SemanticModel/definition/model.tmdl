@@ -35,9 +35,7 @@ ref table LocalDateTable_5e1d4426-a06b-4dda-ab2d-a304962aa491
 ref table LocalDateTable_70c4fd11-1b75-49a7-9e92-fcd56a4b1887
 ref table LocalDateTable_26dae7ad-32da-4df3-aa9f-9702317f80b1
 ref table 'campaign_skus (2)'
-ref table 'cities (2)'
 ref table dim_customer
-ref table 'customer_contacts (2)'
 ref table 'dim_order (2)'
 ref table 'exchange_rates (2)'
 ref table LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d
@@ -50,14 +48,11 @@ ref table 'ORDERS_2026 (2)'
 ref table 'invoice_lines (2)'
 ref table 'payments (2)'
 ref table 'products (2)'
-ref table 'regions (2)'
 ref table 'sales_targets (2)'
 ref table 'security (2)'
 ref table 'Sheet1 (2)'
 ref table 'shipments (2)'
 ref table 'subcategories (2)'
-ref table 'user_details (2)'
-ref table 'Address (2)'
 
 ref cultureInfo en-US
 
