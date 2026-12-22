@@ -1,0 +1,114 @@
+table orders
+	lineageTag: f1ca4f63-5b73-49ac-b0be-0f4a7eb421eb
+
+	column OrderID
+		dataType: string
+		lineageTag: a97a2b26-4ef1-4e95-be13-1b0f8217eced
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 5ff3a75c-6767-4bfb-a4ef-52701fac6d1e
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCity
+		dataType: string
+		lineageTag: 458b7c81-096d-40ea-8727-1c1fe982f842
+		summarizeBy: none
+		sourceColumn: CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: ba12df9c-e233-4390-9fd4-b6a23a67d9eb
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipToCity
+		dataType: string
+		lineageTag: 6d55df24-d4e8-4acd-bb22-f96740528efe
+		summarizeBy: none
+		sourceColumn: ShipToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillToCity
+		dataType: string
+		lineageTag: da6d6c25-17d3-405f-8890-75fcb12dc21a
+		summarizeBy: none
+		sourceColumn: BillToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00e4be64-9c3b-4397-94c1-dd5b4270f819
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 9160c449-1187-4f56-afd7-77b4713614d4
+			defaultHierarchy: LocalDateTable_8fd02361-a5d1-4502-bf5e-40568054da6b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderChannel
+		dataType: int64
+		formatString: 0
+		lineageTag: 43891eba-1e86-4cac-bb43-a66e3054a1d7
+		summarizeBy: sum
+		sourceColumn: OrderChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 854da328-e991-4ba0-a38e-ab444464896a
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: c1717ec0-3388-48a2-ac61-29adbe9e47c1
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderTotal
+		dataType: double
+		lineageTag: c0d0253b-452d-4537-8d57-c2cc6612690f
+		summarizeBy: sum
+		sourceColumn: OrderTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition orders = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Table.Combine({#"ORDERS_2025 (2)", #"ORDERS_2026 (2)"}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"LegacyRef", "SourceFile", "GiftMessage", "OrderNotes"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

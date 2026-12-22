@@ -23,11 +23,67 @@ relationship 03c4e88b-44e9-4846-be0a-18b5caae170d
 	fromColumn: 'INVOICES (2)'.InvoiceDate
 	toColumn: LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf.Date
 
-relationship AutoDetected_40d9d718-bf07-42d6-88a7-11b83b713a07
-	fromColumn: 'INVOICES (2)'.CustomerName
-	toColumn: dim_customer.customer_name
-
 relationship AutoDetected_6f2b5d82-7f25-4f1c-a0c1-10d524ffb312
 	fromColumn: 'order_line_items (2)'.OrderID
 	toColumn: 'INVOICES (2)'.OrderID
+
+relationship 9160c449-1187-4f56-afd7-77b4713614d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.OrderDate
+	toColumn: LocalDateTable_8fd02361-a5d1-4502-bf5e-40568054da6b.Date
+
+relationship e061a96d-07aa-439e-83ae-9b9b8c4d28a0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ORDERS_2025 (2)'.OrderDate
+	toColumn: LocalDateTable_d90b9a37-ab9f-4ec6-af2e-af49c307e0a7.Date
+
+relationship 2eda1ee8-350c-4247-a1be-5655e2e3b831
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ORDERS_2026 (2)'.OrderDate
+	toColumn: LocalDateTable_e1f69bd5-0f82-4009-88e8-8a4a1ffd88a3.Date
+
+relationship AutoDetected_b3450042-504a-4400-baf4-ae53d3b966a8
+	fromColumn: 'ORDERS_2025 (2)'.CustomerName
+	toColumn: dim_customer.customer_name
+
+relationship AutoDetected_198fede6-de88-4624-b32c-f4995d7c38ed
+	fromColumn: 'ORDERS_2026 (2)'.CustomerName
+	toColumn: dim_customer.customer_name
+
+relationship AutoDetected_ca10c1f5-6ecd-46b2-aac5-a5f5d328d94a
+	fromColumn: orders.CustomerName
+	toColumn: dim_customer.customer_name
+
+relationship AutoDetected_e632adb5-0888-432a-9416-1c8f2ff32f92
+	fromColumn: 'order_line_items (2)'.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_675e3d0a-35e9-44c2-bc9a-42239908f791
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'INVOICES (2)'.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_4abf029e-a7e0-4e8f-9839-50e2125a47a5
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'ORDERS_2025 (2)'.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_c185ba66-aac2-48e3-a38c-cb08bdbd590b
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'ORDERS_2026 (2)'.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_77272cc3-776e-4763-8ed0-21d5380a0771
+	fromColumn: facts_sales.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_0fd37a45-592a-4dff-b70b-c33620f03a5e
+	fromColumn: dim_orders_flag.channel_name
+	toColumn: channels.'channel name'
 

@@ -1,0 +1,95 @@
+table dim_products
+	lineageTag: f5c703f8-a3b4-4742-8e6a-a11be1ef1ea7
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b5e7a70f-3c54-43f0-9e80-927ee702b90e
+		summarizeBy: sum
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_code
+		dataType: string
+		lineageTag: 408707c5-68de-454b-b9ba-e657878c0a30
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 8ec1f437-b470-422f-a3f4-7fe502949072
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 4b7844c3-43ae-4dbb-86da-989c644b274a
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 49de101d-cf35-4008-970c-439c4f09ebd0
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c436a7a9-0798-4289-ace1-f90c2ef942fb
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitprice
+		dataType: double
+		lineageTag: c9dad170-adae-41d2-9f68-c2307b1846a9
+		summarizeBy: sum
+		sourceColumn: unitprice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_supplier
+		dataType: string
+		lineageTag: 8ff6f8bf-e0c1-445b-a409-d3d9f209a1a2
+		summarizeBy: none
+		sourceColumn: primary_supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		queryGroup: 02_dimension
+		source =
+				let
+				    Source = #"products (2)",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([ProductCode] <> "SPO-046" and [ProductCode] <> "SPO-047" and [ProductCode] <> "ZZZ-000")),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"SubcategoryName"}, #"subcategories (2)", {"subcategory"}, "subcategories (2)", JoinKind.LeftOuter),
+				    #"Expanded subcategories (2)" = Table.ExpandTableColumn(#"Merged Queries", "subcategories (2)", {"category"}, {"subcategories (2).category"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Expanded subcategories (2)",{{"subcategories (2).category", "category"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Index",{{"Index", "product_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns1",{"product_key", "ProductCode", "ProductName", "Brand", "SubcategoryName", "UnitPrice", "PrimarySupplier", "ProductDescription", "hash_key", "source_id", "category"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"ProductDescription", "hash_key", "source_id"}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Removed Columns",{"product_key", "ProductCode", "ProductName", "Brand", "SubcategoryName", "category", "UnitPrice", "PrimarySupplier"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Reordered Columns1",{{"ProductCode", "product_code"}, {"ProductName", "product_name"}, {"Brand", "brand"}, {"SubcategoryName", "subcategory"}, {"UnitPrice", "unitprice"}, {"PrimarySupplier", "primary_supplier"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns2",{{"category", Text.Proper, type text}}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Capitalized Each Word",{{"category", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

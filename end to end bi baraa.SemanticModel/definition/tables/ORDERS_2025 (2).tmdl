@@ -1,123 +1,132 @@
 table 'ORDERS_2025 (2)'
 	lineageTag: ded5bd35-0201-4dd1-bdf4-81630faf4f63
 
-	column Column1
+	column OrderID
 		dataType: string
-		lineageTag: 18c63d3b-9d8c-4083-8410-72a1585e952e
+		lineageTag: e81bcb3a-e00b-4e3c-b092-1aec121c6c22
 		summarizeBy: none
-		sourceColumn: Column1
+		sourceColumn: OrderID
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column2
+	column LegacyRef
 		dataType: string
-		lineageTag: 1c4e593d-13eb-44b2-bc46-fdcac286b756
+		lineageTag: 97819028-ccd4-4052-9fc5-62d2ab374f80
 		summarizeBy: none
-		sourceColumn: Column2
+		sourceColumn: LegacyRef
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column3
+	column CustomerName
 		dataType: string
-		lineageTag: 5d5c0d3f-67bf-45c8-aa98-7db0744be66a
+		lineageTag: 0a4c4fc8-ed5a-44da-9aad-ad313f94b0f2
 		summarizeBy: none
-		sourceColumn: Column3
+		sourceColumn: CustomerName
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column4
+	column CustomerCity
 		dataType: string
-		lineageTag: c8fc844c-55e1-4e2e-b013-2ffca2df5708
+		lineageTag: f625b652-2533-4add-80a0-9610b25aa707
 		summarizeBy: none
-		sourceColumn: Column4
+		sourceColumn: CustomerCity
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column5
+	column RegionName
 		dataType: string
-		lineageTag: c5507221-3b85-4f3a-b542-c5f7aa9b25e7
+		lineageTag: 01faeb5e-26e6-4054-a586-760f16a8a687
 		summarizeBy: none
-		sourceColumn: Column5
+		sourceColumn: RegionName
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column6
+	column ShipToCity
 		dataType: string
-		lineageTag: 9777b0d0-f286-4cc0-b659-bf8f8abcae21
+		lineageTag: 08759d22-62a9-487c-ab1a-0ffa1f4e17e7
 		summarizeBy: none
-		sourceColumn: Column6
+		sourceColumn: ShipToCity
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column7
+	column BillToCity
 		dataType: string
-		lineageTag: e5ea4fc6-4e83-4b84-b0f4-4b2158be77a8
+		lineageTag: d2383b7d-4ae3-4ff9-bdf7-a4b23047f3d5
 		summarizeBy: none
-		sourceColumn: Column7
+		sourceColumn: BillToCity
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column8
-		dataType: string
-		lineageTag: e02402e4-d4bf-4950-8a2c-58c18a35eabb
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a247323f-b059-4032-a0de-93f4dca70a87
 		summarizeBy: none
-		sourceColumn: Column8
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: e061a96d-07aa-439e-83ae-9b9b8c4d28a0
+			defaultHierarchy: LocalDateTable_d90b9a37-ab9f-4ec6-af2e-af49c307e0a7.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column9
-		dataType: string
-		lineageTag: 38e83b0d-c34d-4826-a2b7-eb46abcc079a
-		summarizeBy: none
-		sourceColumn: Column9
+	column OrderChannel
+		dataType: int64
+		formatString: 0
+		lineageTag: 894fbaac-abc1-45f5-80b1-fc039153c931
+		summarizeBy: sum
+		sourceColumn: OrderChannel
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column10
+	column Status
 		dataType: string
-		lineageTag: b7ef3a71-3e5a-4b55-8014-e036a8fdbd0c
+		lineageTag: e6732375-72bc-452e-872e-612ab3f37a20
 		summarizeBy: none
-		sourceColumn: Column10
+		sourceColumn: Status
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column11
+	column Priority
 		dataType: string
-		lineageTag: 0050e281-023b-4526-ab8f-a794c9fe5cd4
+		lineageTag: 3613891d-70a7-47d6-b3ec-49b61da1cce0
 		summarizeBy: none
-		sourceColumn: Column11
+		sourceColumn: Priority
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column12
-		dataType: string
-		lineageTag: c1dd6b3b-e9cf-43f0-9b63-ccf02d4b6646
-		summarizeBy: none
-		sourceColumn: Column12
+	column OrderTotal
+		dataType: double
+		lineageTag: 8a8bdefc-576a-4509-bbae-3539ce83de70
+		summarizeBy: sum
+		sourceColumn: OrderTotal
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column13
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderNotes
 		dataType: string
-		lineageTag: 337159eb-1a3a-4297-b488-2e0d503ea3af
+		lineageTag: ba313aa8-0272-40fd-b93d-81b7977eca09
 		summarizeBy: none
-		sourceColumn: Column13
+		sourceColumn: OrderNotes
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column14
+	column GiftMessage
 		dataType: string
-		lineageTag: a09a320e-7269-4f4f-9bbb-fe0970d3b17f
+		lineageTag: 35b0d0ed-e8fa-4c0e-b52f-576013d384be
 		summarizeBy: none
-		sourceColumn: Column14
+		sourceColumn: GiftMessage
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column15
+	column SourceFile
 		dataType: string
-		lineageTag: 36a59ca6-1cfb-4008-978e-fd346c73d745
+		lineageTag: 24a23af7-b41d-4b3d-81a6-187f539cbbca
 		summarizeBy: none
-		sourceColumn: Column15
+		sourceColumn: SourceFile
 
 		annotation SummarizationSetBy = Automatic
 
@@ -127,7 +136,13 @@ table 'ORDERS_2025 (2)'
 		source =
 				let
 				    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
-				    ORDERS_2025_Sheet = Source{[Item="ORDERS_2025",Kind="Sheet"]}[Data]
+				    ORDERS_2025_Sheet = Source{[Item="ORDERS_2025",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(ORDERS_2025_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", type text}, {"LegacyRef", type text}, {"CustomerName", type text}, {"CustomerCity", type text}, {"RegionName", type text}, {"ShipToCity", type text}, {"BillToCity", type text}, {"OrderDate", type datetime}, {"OrderChannel", Int64.Type}, {"Status", type text}, {"Priority", type text}, {"OrderTotal", type number}, {"OrderNotes", type text}, {"GiftMessage", type any}, {"SourceFile", type text}})
 				in
-				    ORDERS_2025_Sheet
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

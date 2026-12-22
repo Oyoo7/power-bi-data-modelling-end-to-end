@@ -1,0 +1,34 @@
+table channels
+	lineageTag: 0da66b1e-2fe7-4fe9-b3d4-5541b3a53702
+
+	column 'Channel code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 069c9b06-c4db-43d8-a7fc-34fe66653e36
+		summarizeBy: none
+		sourceColumn: Channel code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'channel name'
+		dataType: string
+		lineageTag: d97aca10-41a6-42a1-8b12-6ed19c52e6f2
+		summarizeBy: none
+		sourceColumn: channel name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition channels = m
+		mode: import
+		queryGroup: 01_stage
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjRQ0lHyz8vJzEtVKC7JL0pVitWJVjICiQalliRm5igUJBaV5KUWgcWNQeLhGfk5qcWJORClJiAht8zUnBSFYLBYLAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Channel code" = _t, #"channel name" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Channel code", Int64.Type}, {"channel name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

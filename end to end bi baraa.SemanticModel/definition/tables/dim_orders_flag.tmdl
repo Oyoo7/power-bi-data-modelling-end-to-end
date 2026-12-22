@@ -1,0 +1,60 @@
+table dim_orders_flag
+	lineageTag: bc628629-5a21-486f-aaf1-b461d497b6e5
+
+	column flag_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d9944251-fbf9-4c0a-8a93-4f9e1354cf4d
+		summarizeBy: sum
+		sourceColumn: flag_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: 82a04cb1-7495-4189-be91-d918be1ca3c5
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 95cbdefb-d0d3-42b4-ae6e-6c42a4d069c1
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority
+		dataType: string
+		lineageTag: 8c9d80af-43f1-4e34-b233-c2a6b73b41cc
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orders_flag = m
+		mode: import
+		queryGroup: 02_dimension
+		source =
+				let
+				    Source = orders,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"OrderChannel", "Status", "Priority"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "flag_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"flag_key", "OrderChannel", "Status", "Priority"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Reordered Columns", {"OrderChannel"}, channels, {"Channel code"}, "channels", JoinKind.LeftOuter),
+				    #"Expanded channels" = Table.ExpandTableColumn(#"Merged Queries", "channels", {"channel name"}, {"channels.channel name"}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Expanded channels",{"flag_key", "OrderChannel", "channels.channel name", "Status", "Priority"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns1",{{"channels.channel name", "channel_name"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"OrderChannel"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns",{{"Status", "status"}, {"Priority", "priority"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
