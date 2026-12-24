@@ -74,14 +74,127 @@ table facts_sales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column 'orders.CustomerName'
+		dataType: string
+		lineageTag: 9c44bda0-e574-4430-b36a-1b7a94a91f65
+		summarizeBy: none
+		sourceColumn: orders.CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.CustomerCity'
+		dataType: string
+		lineageTag: 2164e502-2f0c-4d33-8826-ea9a10362c3c
+		summarizeBy: none
+		sourceColumn: orders.CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.RegionName'
+		dataType: string
+		lineageTag: 0a80ed0c-e60d-4d61-9826-335e231d2a04
+		summarizeBy: none
+		sourceColumn: orders.RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.ShipToCity'
+		dataType: string
+		lineageTag: ae4be6a2-a77e-4ccc-92b2-c482db6cdf60
+		summarizeBy: none
+		sourceColumn: orders.ShipToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.BillToCity'
+		dataType: string
+		lineageTag: 53a7a180-3ac7-47b9-bc5c-517939140338
+		summarizeBy: none
+		sourceColumn: orders.BillToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.OrderDate'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e8f2e1c-8fcb-4bd2-b98f-fee03904532c
+		summarizeBy: none
+		sourceColumn: orders.OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 3729d478-de42-4c3f-b33a-836d9935558d
+			defaultHierarchy: LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.OrderChannel'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5349d91c-621f-4e28-8c20-2e752684df80
+		summarizeBy: sum
+		sourceColumn: orders.OrderChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.Status'
+		dataType: string
+		lineageTag: e12b0dde-f6ed-4113-98de-185cfba66ba1
+		summarizeBy: none
+		sourceColumn: orders.Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.Priority'
+		dataType: string
+		lineageTag: f1b3aef5-1488-4614-99e5-b46c68e1a4d1
+		summarizeBy: none
+		sourceColumn: orders.Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'orders.OrderTotal'
+		dataType: double
+		lineageTag: b2b7e48a-00ac-4e80-9f49-0c3b3153b484
+		summarizeBy: sum
+		sourceColumn: orders.OrderTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'dim_customer.customer_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 00d24c77-e741-404b-b3ba-e29929ebe5fb
+		summarizeBy: sum
+		sourceColumn: dim_customer.customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dim_products.product_key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dfb1a89-89f1-459b-b6f5-6124802a672b
+		summarizeBy: none
+		sourceColumn: dim_products.product_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition facts_sales = m
 		mode: import
 		queryGroup: 03_facts
 		source =
 				let
-				    Source = #"order_line_items (2)"
+				    Source = #"order_line_items (2)",
+				    #"Merged Queries" = Table.NestedJoin(Source, {"OrderID"}, orders, {"OrderID"}, "orders", JoinKind.LeftOuter),
+				    #"Expanded orders" = Table.ExpandTableColumn(#"Merged Queries", "orders", {"CustomerName", "CustomerCity", "RegionName", "ShipToCity", "BillToCity", "OrderDate", "OrderChannel", "Status", "Priority", "OrderTotal"}, {"orders.CustomerName", "orders.CustomerCity", "orders.RegionName", "orders.ShipToCity", "orders.BillToCity", "orders.OrderDate", "orders.OrderChannel", "orders.Status", "orders.Priority", "orders.OrderTotal"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded orders", {"orders.CustomerName"}, dim_customer, {"customer_name"}, "dim_customer", JoinKind.LeftOuter),
+				    #"Expanded dim_customer" = Table.ExpandTableColumn(#"Merged Queries1", "dim_customer", {"customer_id"}, {"dim_customer.customer_id"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_customer", {"ProductName"}, dim_products, {"product_name"}, "dim_products", JoinKind.LeftOuter),
+				    #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged Queries2", "dim_products", {"product_key"}, {"dim_products.product_key"})
 				in
-				    Source
+				    #"Expanded dim_products"
 
 	annotation PBI_NavigationStepName = Navigation
 

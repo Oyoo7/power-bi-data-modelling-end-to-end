@@ -5,7 +5,7 @@ table dim_products
 		dataType: int64
 		formatString: 0
 		lineageTag: b5e7a70f-3c54-43f0-9e80-927ee702b90e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: product_key
 
 		annotation SummarizationSetBy = Automatic
@@ -53,7 +53,7 @@ table dim_products
 	column unitprice
 		dataType: double
 		lineageTag: c9dad170-adae-41d2-9f68-c2307b1846a9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unitprice
 
 		annotation SummarizationSetBy = Automatic
@@ -74,7 +74,7 @@ table dim_products
 		source =
 				let
 				    Source = #"products (2)",
-				    #"Filtered Rows" = Table.SelectRows(Source, each ([ProductCode] <> "SPO-046" and [ProductCode] <> "SPO-047" and [ProductCode] <> "ZZZ-000")),
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([ProductCode] <> "SPO-046" and [ProductCode] <> "SPO-047" and [ProductCode] <> "ZZZ-000") and ([source_id] <> "SAP-099001" and [source_id] <> "SAP-099002")),
 				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"SubcategoryName"}, #"subcategories (2)", {"subcategory"}, "subcategories (2)", JoinKind.LeftOuter),
 				    #"Expanded subcategories (2)" = Table.ExpandTableColumn(#"Merged Queries", "subcategories (2)", {"category"}, {"subcategories (2).category"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Expanded subcategories (2)",{{"subcategories (2).category", "category"}}),

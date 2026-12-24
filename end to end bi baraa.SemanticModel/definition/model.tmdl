@@ -59,6 +59,7 @@ ref table channels
 ref table facts_sales
 ref table LocalDateTable_d90b9a37-ab9f-4ec6-af2e-af49c307e0a7
 ref table LocalDateTable_e1f69bd5-0f82-4009-88e8-8a4a1ffd88a3
+ref table LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551
 
 ref cultureInfo en-US
 

@@ -87,3 +87,17 @@ relationship AutoDetected_0fd37a45-592a-4dff-b70b-c33620f03a5e
 	fromColumn: dim_orders_flag.channel_name
 	toColumn: channels.'channel name'
 
+relationship 3729d478-de42-4c3f-b33a-836d9935558d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: facts_sales.'orders.OrderDate'
+	toColumn: LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551.Date
+
+relationship AutoDetected_8580e365-ac5c-4487-9dc7-2c1959ca2ce3
+	isActive: false
+	fromColumn: facts_sales.'dim_customer.customer_id'
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_2dacf214-5c0a-47e0-a847-d3ee283827cf
+	fromColumn: facts_sales.'dim_products.product_key'
+	toColumn: dim_products.product_key
+
