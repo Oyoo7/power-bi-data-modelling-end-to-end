@@ -1,0 +1,44 @@
+table dim_geo
+	lineageTag: 5d28de28-e582-4b14-9de6-74fc80858d0b
+
+	column geo_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9538c960-fb3b-46e9-8e14-8e9498f8d838
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		lineageTag: dbd629c0-108b-4617-aef7-5c4583f3f679
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: d4a0755f-00f1-4ce3-b670-c53a95b2f22d
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_geo = m
+		mode: import
+		queryGroup: 02_dimension
+		source =
+				let
+				    Source = #"cities (2)",
+				    #"Added Index" = Table.AddIndexColumn(Source, "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "geo_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"geo_key", "CityName", "RegionName"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

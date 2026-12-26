@@ -1,125 +1,77 @@
 table facts_sales
 	lineageTag: 972e4100-f559-4f6d-a14b-87f657ada28c
 
-	column LineID
+	column line_id
 		dataType: string
 		lineageTag: a78cf5af-1320-4c97-a90c-3352a5866df2
 		summarizeBy: none
-		sourceColumn: LineID
+		sourceColumn: line_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column OrderID
+	column order_id
 		dataType: string
 		lineageTag: bb37dd46-23cb-4c2a-849b-134fb1d6763f
 		summarizeBy: none
-		sourceColumn: OrderID
+		sourceColumn: order_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column ProductName
-		dataType: string
-		lineageTag: 9b796050-959a-464c-b53f-79104408e879
-		summarizeBy: none
-		sourceColumn: ProductName
-
-		annotation SummarizationSetBy = Automatic
-
-	column Quantity
+	column quantity
 		dataType: int64
 		formatString: 0
 		lineageTag: ecdcb2a0-b7d7-442d-b1b9-7f1623bc26fc
 		summarizeBy: sum
-		sourceColumn: Quantity
+		sourceColumn: quantity
 
 		annotation SummarizationSetBy = Automatic
 
-	column UnitPrice
+	column unit_price
 		dataType: double
 		lineageTag: 70d5f3bc-d2c0-4dc0-9675-6a30a56bb2a9
 		summarizeBy: sum
-		sourceColumn: UnitPrice
+		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column UnitCost
+	column unit_cost
 		dataType: double
 		lineageTag: a32fbd45-397e-430d-b608-1f8b47e132e2
 		summarizeBy: sum
-		sourceColumn: UnitCost
+		sourceColumn: unit_cost
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column DiscountPct
+	column discount_pct
 		dataType: double
 		lineageTag: d776d6f2-8385-40b1-902a-0882ecfb9ee8
 		summarizeBy: sum
-		sourceColumn: DiscountPct
+		sourceColumn: discount_pct
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column LineTotal
+	column line_total
 		dataType: double
 		lineageTag: a2067ff7-8661-4d61-bd9b-b6935dac42bc
 		summarizeBy: sum
-		sourceColumn: LineTotal
+		sourceColumn: line_total
 
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'orders.CustomerName'
-		dataType: string
-		lineageTag: 9c44bda0-e574-4430-b36a-1b7a94a91f65
-		summarizeBy: none
-		sourceColumn: orders.CustomerName
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.CustomerCity'
-		dataType: string
-		lineageTag: 2164e502-2f0c-4d33-8826-ea9a10362c3c
-		summarizeBy: none
-		sourceColumn: orders.CustomerCity
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.RegionName'
-		dataType: string
-		lineageTag: 0a80ed0c-e60d-4d61-9826-335e231d2a04
-		summarizeBy: none
-		sourceColumn: orders.RegionName
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.ShipToCity'
-		dataType: string
-		lineageTag: ae4be6a2-a77e-4ccc-92b2-c482db6cdf60
-		summarizeBy: none
-		sourceColumn: orders.ShipToCity
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.BillToCity'
-		dataType: string
-		lineageTag: 53a7a180-3ac7-47b9-bc5c-517939140338
-		summarizeBy: none
-		sourceColumn: orders.BillToCity
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.OrderDate'
+	column order_date
 		dataType: dateTime
 		formatString: General Date
 		lineageTag: 0e8f2e1c-8fcb-4bd2-b98f-fee03904532c
 		summarizeBy: none
-		sourceColumn: orders.OrderDate
+		sourceColumn: order_date
 
 		variation Variation
 			isDefault
@@ -128,56 +80,48 @@ table facts_sales
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'orders.OrderChannel'
-		dataType: int64
-		formatString: 0
-		lineageTag: 5349d91c-621f-4e28-8c20-2e752684df80
-		summarizeBy: sum
-		sourceColumn: orders.OrderChannel
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.Status'
-		dataType: string
-		lineageTag: e12b0dde-f6ed-4113-98de-185cfba66ba1
-		summarizeBy: none
-		sourceColumn: orders.Status
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.Priority'
-		dataType: string
-		lineageTag: f1b3aef5-1488-4614-99e5-b46c68e1a4d1
-		summarizeBy: none
-		sourceColumn: orders.Priority
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'orders.OrderTotal'
-		dataType: double
-		lineageTag: b2b7e48a-00ac-4e80-9f49-0c3b3153b484
-		summarizeBy: sum
-		sourceColumn: orders.OrderTotal
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column 'dim_customer.customer_id'
+	column customer_id
 		dataType: int64
 		formatString: 0
 		lineageTag: 00d24c77-e741-404b-b3ba-e29929ebe5fb
 		summarizeBy: sum
-		sourceColumn: dim_customer.customer_id
+		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'dim_products.product_key'
+	column products_key
 		dataType: int64
 		formatString: 0
 		lineageTag: 0dfb1a89-89f1-459b-b6f5-6124802a672b
 		summarizeBy: none
-		sourceColumn: dim_products.product_key
+		sourceColumn: products_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_flag_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b303f97-6ade-4dbe-ad32-0db0f6c04da4
+		summarizeBy: sum
+		sourceColumn: orders_flag_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bill_to_city_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bdde6581-b44a-4581-b4ba-46199baf0224
+		summarizeBy: sum
+		sourceColumn: bill_to_city_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_to_city_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c179ed0-091d-4652-878c-4ed6fe6f285a
+		summarizeBy: sum
+		sourceColumn: order_to_city_key
 
 		annotation SummarizationSetBy = Automatic
 
@@ -192,9 +136,28 @@ table facts_sales
 				    #"Merged Queries1" = Table.NestedJoin(#"Expanded orders", {"orders.CustomerName"}, dim_customer, {"customer_name"}, "dim_customer", JoinKind.LeftOuter),
 				    #"Expanded dim_customer" = Table.ExpandTableColumn(#"Merged Queries1", "dim_customer", {"customer_id"}, {"dim_customer.customer_id"}),
 				    #"Merged Queries2" = Table.NestedJoin(#"Expanded dim_customer", {"ProductName"}, dim_products, {"product_name"}, "dim_products", JoinKind.LeftOuter),
-				    #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged Queries2", "dim_products", {"product_key"}, {"dim_products.product_key"})
+				    #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged Queries2", "dim_products", {"product_key"}, {"dim_products.product_key"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Expanded dim_products", {"orders.OrderChannel", "orders.Status", "orders.Priority"}, dim_orders_flag, {"channel_code", "status", "priority"}, "dim_orders_flag", JoinKind.LeftOuter),
+				    #"Expanded dim_orders_flag" = Table.ExpandTableColumn(#"Merged Queries3", "dim_orders_flag", {"flag_key"}, {"dim_orders_flag.flag_key"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Expanded dim_orders_flag",{"LineID", "dim_orders_flag.flag_key", "OrderID", "ProductName", "Quantity", "UnitPrice", "UnitCost", "DiscountPct", "LineTotal", "orders.CustomerName", "orders.CustomerCity", "orders.RegionName", "orders.ShipToCity", "orders.BillToCity", "orders.OrderDate", "orders.OrderChannel", "orders.Status", "orders.Priority", "orders.OrderTotal", "dim_customer.customer_id", "dim_products.product_key"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_orders_flag.flag_key", "orders_flag_key"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"ProductName", "orders.CustomerName", "orders.CustomerCity", "orders.RegionName", "orders.OrderChannel", "orders.Status", "orders.Priority", "orders.OrderTotal"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"dim_products.product_key", "products_key"}}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Renamed Columns1",{"LineID", "orders_flag_key", "products_key", "OrderID", "Quantity", "UnitPrice", "UnitCost", "DiscountPct", "LineTotal", "orders.ShipToCity", "orders.BillToCity", "orders.OrderDate", "dim_customer.customer_id"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Reordered Columns1",{{"dim_customer.customer_id", "customer_id"}}),
+				    #"Reordered Columns2" = Table.ReorderColumns(#"Renamed Columns2",{"LineID", "customer_id", "orders_flag_key", "products_key", "OrderID", "orders.OrderDate", "Quantity", "UnitPrice", "UnitCost", "DiscountPct", "LineTotal", "orders.ShipToCity", "orders.BillToCity"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Reordered Columns2",{{"orders.OrderDate", "order_date"}}),
+				    #"Merged Queries4" = Table.NestedJoin(#"Renamed Columns3", {"orders.ShipToCity"}, dim_geo, {"CityName"}, "dim_geo", JoinKind.LeftOuter),
+				    #"Expanded dim_geo" = Table.ExpandTableColumn(#"Merged Queries4", "dim_geo", {"geo_key"}, {"dim_geo.geo_key"}),
+				    #"Merged Queries5" = Table.NestedJoin(#"Expanded dim_geo", {"orders.BillToCity"}, dim_geo, {"CityName"}, "dim_geo", JoinKind.LeftOuter),
+				    #"Expanded dim_geo1" = Table.ExpandTableColumn(#"Merged Queries5", "dim_geo", {"geo_key"}, {"dim_geo.geo_key.1"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Expanded dim_geo1",{{"dim_geo.geo_key", "order_to_city_id"}, {"dim_geo.geo_key.1", "bill_to_city_id"}}),
+				    #"Reordered Columns3" = Table.ReorderColumns(#"Renamed Columns4",{"LineID", "customer_id", "orders_flag_key", "products_key", "OrderID", "bill_to_city_id", "order_to_city_id", "order_date", "Quantity", "UnitPrice", "UnitCost", "DiscountPct", "LineTotal", "orders.ShipToCity", "orders.BillToCity"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Reordered Columns3",{{"bill_to_city_id", "bill_to_city_key"}, {"order_to_city_id", "order_to_city_key"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns5",{"orders.ShipToCity", "orders.BillToCity"}),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Removed Columns1",{{"LineID", "line_id"}, {"OrderID", "order_id"}, {"Quantity", "quantity"}, {"UnitPrice", "unit_price"}, {"UnitCost", "unit_cost"}, {"DiscountPct", "discount_pct"}, {"LineTotal", "line_total"}})
 				in
-				    #"Expanded dim_products"
+				    #"Renamed Columns6"
 
 	annotation PBI_NavigationStepName = Navigation
 

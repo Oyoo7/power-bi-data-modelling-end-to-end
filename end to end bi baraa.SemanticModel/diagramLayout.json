@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 36.666667461395264,
+        "x": 98.333330154418945,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 1083.52713131691,
-            "y": 731.642776463564
+            "x": 2208.52713131691,
+            "y": 586.642776463564
           },
           "nodeIndex": "CAMPAIGN_LOG",
           "nodeLineageTag": "87b651d4-e667-47e3-8ca9-6acfdc1e26f5",
@@ -19,12 +19,12 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 806.65252236418416,
-            "y": 25
+            "x": 2524.1525319009274,
+            "y": 290
           },
           "nodeIndex": "campaign_skus (2)",
           "nodeLineageTag": "4f7f6fd9-0d89-42fa-abb7-4fb1ef646baf",
@@ -32,12 +32,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 8
         },
         {
           "location": {
-            "x": 783.81918903085079,
-            "y": 510.98805489844869
+            "x": 1956.3191890308508,
+            "y": 625
           },
           "nodeIndex": "dim_order (2)",
           "nodeLineageTag": "109fd78d-a877-4798-807f-c6c5d49d561b",
@@ -45,12 +45,12 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 9
         },
         {
           "location": {
-            "x": 598.652522364184,
-            "y": 216.98805489844869
+            "x": 1943.6525223641841,
+            "y": 976.98805489844869
           },
           "nodeIndex": "exchange_rates (2)",
           "nodeLineageTag": "904f0bc8-be17-4a46-8923-57c869dcadb0",
@@ -58,67 +58,15 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 6
-        },
-        {
-          "location": {
-            "x": 1056.8191890308508,
-            "y": 232.98805489844869
-          },
-          "nodeIndex": "inventory (2)",
-          "nodeLineageTag": "d3d94222-36dc-4992-8d53-4ce9f1649a0f",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 7
-        },
-        {
-          "location": {
-            "x": 831.65252236418428,
-            "y": 158.32138823178198
-          },
-          "nodeIndex": "invoice_lines (2)",
-          "nodeLineageTag": "a05dfdfd-2e7d-43e8-b6ed-ff9b7142e0be",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 8
-        },
-        {
-          "location": {
-            "x": 579.09803892751233,
-            "y": 25
-          },
-          "nodeIndex": "INVOICES (2)",
-          "nodeLineageTag": "76922a2a-5344-431f-8a16-ebfb6cf3006e",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 9
-        },
-        {
-          "location": {
-            "x": 245.15252236418428,
-            "y": 120
-          },
-          "nodeIndex": "order_line_items (2)",
-          "nodeLineageTag": "d2789356-bd2a-4b3d-9c5d-de2923288cb1",
-          "size": {
-            "height": 272,
-            "width": 234
-          },
           "zIndex": 10
         },
         {
           "location": {
-            "x": 0,
-            "y": 409.65472156511532
+            "x": 1964.3191890308508,
+            "y": 0
           },
-          "nodeIndex": "ORDERS_2025 (2)",
-          "nodeLineageTag": "ded5bd35-0201-4dd1-bdf4-81630faf4f63",
+          "nodeIndex": "inventory (2)",
+          "nodeLineageTag": "d3d94222-36dc-4992-8d53-4ce9f1649a0f",
           "size": {
             "height": 300,
             "width": 234
@@ -127,21 +75,34 @@
         },
         {
           "location": {
-            "x": 0,
-            "y": 95.4880548984487
+            "x": 1999.1525223641843,
+            "y": 325
           },
-          "nodeIndex": "ORDERS_2026 (2)",
-          "nodeLineageTag": "ef3dc440-0a24-4ce5-8129-b704f8c7607e",
+          "nodeIndex": "invoice_lines (2)",
+          "nodeLineageTag": "a05dfdfd-2e7d-43e8-b6ed-ff9b7142e0be",
           "size": {
-            "height": 300,
+            "height": 176,
             "width": 234
           },
           "zIndex": 12
         },
         {
           "location": {
-            "x": 1108.6525223641841,
-            "y": 25
+            "x": 2491.5980484642555,
+            "y": 437.5
+          },
+          "nodeIndex": "INVOICES (2)",
+          "nodeLineageTag": "76922a2a-5344-431f-8a16-ebfb6cf3006e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 2216.1525223641838,
+            "y": 0
           },
           "nodeIndex": "payments (2)",
           "nodeLineageTag": "39c904b7-7dcb-4e79-bd45-fc30a6ac0ec1",
@@ -153,8 +114,8 @@
         },
         {
           "location": {
-            "x": 454.81918903085057,
-            "y": 453.15472156511538
+            "x": 2470,
+            "y": 910
           },
           "nodeIndex": "sales_targets (2)",
           "nodeLineageTag": "13daee98-026f-47f8-81fc-74f4ae9c4752",
@@ -166,8 +127,8 @@
         },
         {
           "location": {
-            "x": 1094.6525223641834,
-            "y": 583.98805489844869
+            "x": 1932.1525223641834,
+            "y": 816.48805489844869
           },
           "nodeIndex": "security (2)",
           "nodeLineageTag": "dd0ea99a-3998-4b69-a308-4a1c0866cf88",
@@ -179,8 +140,8 @@
         },
         {
           "location": {
-            "x": 1088.6525223641838,
-            "y": 1044.6547215651153
+            "x": 2476.1525223641838,
+            "y": 672.15472156511532
           },
           "nodeIndex": "Sheet1 (2)",
           "nodeLineageTag": "6b335d5f-ffcf-47c6-9c79-51b38ba6e93f",
@@ -192,7 +153,7 @@
         },
         {
           "location": {
-            "x": 1382.6525223641843,
+            "x": 2475.1525223641843,
             "y": 25
           },
           "nodeIndex": "shipments (2)",
@@ -205,8 +166,8 @@
         },
         {
           "location": {
-            "x": 293.03027910667197,
-            "y": 1000.3613298476453
+            "x": 1240.530279106672,
+            "y": 317.86132984764527
           },
           "nodeIndex": "dim_customer",
           "nodeLineageTag": "f1d1594a-bb0e-4cdf-9718-ac38c2d95b39",
@@ -214,12 +175,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 42.554483436671944,
-            "y": 955.18066492382263
+            "x": 520.054483436672,
+            "y": 350.18066492382263
           },
           "nodeIndex": "dim_products",
           "nodeLineageTag": "f5c703f8-a3b4-4742-8e6a-a11be1ef1ea7",
@@ -227,12 +188,12 @@
             "height": 337,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 6
         },
         {
           "location": {
-            "x": 2000.6525223641843,
-            "y": 544.59033246191132
+            "x": 2230.6525223641843,
+            "y": 929.59033246191132
           },
           "nodeIndex": "channels",
           "nodeLineageTag": "0da66b1e-2fe7-4fe9-b3d4-5541b3a53702",
@@ -240,12 +201,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 1716.6525223641843,
-            "y": 520.59033246191132
+            "x": 1711.6525223641843,
+            "y": 385.59033246191132
           },
           "nodeIndex": "dim_orders_flag",
           "nodeLineageTag": "bc628629-5a21-486f-aaf1-b461d497b6e5",
@@ -253,12 +214,12 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
-            "x": 2568.6525223641843,
-            "y": 472.59033246191132
+            "x": 888.65252236418428,
+            "y": 327.59033246191132
           },
           "nodeIndex": "facts_sales",
           "nodeLineageTag": "972e4100-f559-4f6d-a14b-87f657ada28c",
@@ -266,12 +227,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 2284.6525223641843,
-            "y": 458.59033246191132
+            "x": 2247.1525223641843,
+            "y": 251.09033246191132
           },
           "nodeIndex": "orders",
           "nodeLineageTag": "f1ca4f63-5b73-49ac-b0be-0f4a7eb421eb",
@@ -279,7 +240,20 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2810.0980389275123,
+            "y": 570.09033246191132
+          },
+          "nodeIndex": "dim_geo",
+          "nodeLineageTag": "5d28de28-e582-4b14-9de6-74fc80858d0b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
         }
       ],
       "name": "All tables",

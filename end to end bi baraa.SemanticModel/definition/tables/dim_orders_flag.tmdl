@@ -34,6 +34,15 @@ table dim_orders_flag
 
 		annotation SummarizationSetBy = Automatic
 
+	column channel_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 38f012b0-fb48-4e56-8ab9-1be1a3565a12
+		summarizeBy: sum
+		sourceColumn: channel_code
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_orders_flag = m
 		mode: import
 		queryGroup: 02_dimension
@@ -49,8 +58,7 @@ table dim_orders_flag
 				    #"Expanded channels" = Table.ExpandTableColumn(#"Merged Queries", "channels", {"channel name"}, {"channels.channel name"}),
 				    #"Reordered Columns1" = Table.ReorderColumns(#"Expanded channels",{"flag_key", "OrderChannel", "channels.channel name", "Status", "Priority"}),
 				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns1",{{"channels.channel name", "channel_name"}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"OrderChannel"}),
-				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns",{{"Status", "status"}, {"Priority", "priority"}})
+				    #"Renamed Columns2" = Table.RenameColumns(#"Renamed Columns1",{{"Status", "status"}, {"Priority", "priority"}, {"OrderChannel", "channel_code"}})
 				in
 				    #"Renamed Columns2"
 
