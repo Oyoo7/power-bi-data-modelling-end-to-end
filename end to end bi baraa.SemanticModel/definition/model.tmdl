@@ -27,7 +27,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","dim_order (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","Sheet1 (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","facts_sales"]
+annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","dim_order (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","Sheet1 (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","facts_sales","fact_inventory"]
 
 ref table CAMPAIGN_LOG
 ref table DateTableTemplate_cf5efce6-7441-420f-b5da-7b0bd25a63c5
@@ -39,7 +39,6 @@ ref table dim_customer
 ref table 'dim_order (2)'
 ref table 'exchange_rates (2)'
 ref table LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d
-ref table 'inventory (2)'
 ref table 'INVOICES (2)'
 ref table LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf
 ref table 'invoice_lines (2)'
@@ -49,13 +48,12 @@ ref table 'security (2)'
 ref table 'Sheet1 (2)'
 ref table 'shipments (2)'
 ref table dim_products
-ref table orders
-ref table LocalDateTable_8fd02361-a5d1-4502-bf5e-40568054da6b
 ref table dim_orders_flag
-ref table channels
 ref table facts_sales
 ref table LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551
 ref table dim_geo
+ref table fact_inventory
+ref table LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b
 
 ref cultureInfo en-US
 

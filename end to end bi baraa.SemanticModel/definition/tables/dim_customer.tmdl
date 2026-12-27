@@ -5,7 +5,7 @@ table dim_customer
 		dataType: int64
 		formatString: 0
 		lineageTag: 8901a8b6-e2e0-4b28-a335-bdd4bdcf3882
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic
@@ -30,7 +30,7 @@ table dim_customer
 		dataType: int64
 		formatString: 0
 		lineageTag: 4fb9e7fc-02b9-4405-8a15-c8bb164400c7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: address_id
 
 		annotation SummarizationSetBy = Automatic
@@ -71,7 +71,7 @@ table dim_customer
 		dataType: int64
 		formatString: 0
 		lineageTag: f0ac65da-4bb8-4928-928d-0878563f688f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: credit_limit
 
 		annotation SummarizationSetBy = Automatic

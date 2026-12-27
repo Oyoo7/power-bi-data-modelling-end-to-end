@@ -1,0 +1,57 @@
+table fact_inventory
+	lineageTag: f931dba2-1fb6-4ac4-83c0-bb5c4bbfc405
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 250b808b-b319-407e-8a67-5f0f98d7001a
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column months
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02e71317-9736-448e-afa9-d5dbc9b67e8a
+		summarizeBy: none
+		sourceColumn: months
+
+		variation Variation
+			isDefault
+			relationship: 0279b8b0-4f28-48d8-90a6-6d57dc6dc6d9
+			defaultHierarchy: LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: fc476a0c-f9b1-4afe-9e70-258b5b0678e1
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				    Source = #"inventory (2)",
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(Source, {"ProductName"}, "Attribute", "Value"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Unpivoted Columns",{{"Attribute", type date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"ProductName"}, dim_products, {"product_name"}, "dim_products", JoinKind.LeftOuter),
+				    #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged Queries", "dim_products", {"product_key"}, {"dim_products.product_key"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Expanded dim_products",{"dim_products.product_key", "ProductName", "Attribute", "Value"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"ProductName"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"dim_products.product_key", "product_key"}, {"Attribute", "months"}, {"Value", "units"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -53,7 +53,7 @@ table dim_products
 	column unitprice
 		dataType: double
 		lineageTag: c9dad170-adae-41d2-9f68-c2307b1846a9
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: unitprice
 
 		annotation SummarizationSetBy = Automatic

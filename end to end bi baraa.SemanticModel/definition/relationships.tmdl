@@ -23,45 +23,38 @@ relationship 03c4e88b-44e9-4846-be0a-18b5caae170d
 	fromColumn: 'INVOICES (2)'.InvoiceDate
 	toColumn: LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf.Date
 
-relationship 9160c449-1187-4f56-afd7-77b4713614d4
-	joinOnDateBehavior: datePartOnly
-	fromColumn: orders.OrderDate
-	toColumn: LocalDateTable_8fd02361-a5d1-4502-bf5e-40568054da6b.Date
-
-relationship AutoDetected_ca10c1f5-6ecd-46b2-aac5-a5f5d328d94a
-	fromColumn: orders.CustomerName
-	toColumn: dim_customer.customer_name
-
-relationship AutoDetected_675e3d0a-35e9-44c2-bc9a-42239908f791
-	isActive: false
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: 'INVOICES (2)'.OrderID
-	toColumn: orders.OrderID
-
-relationship AutoDetected_77272cc3-776e-4763-8ed0-21d5380a0771
-	fromColumn: facts_sales.order_id
-	toColumn: orders.OrderID
-
-relationship AutoDetected_0fd37a45-592a-4dff-b70b-c33620f03a5e
-	fromColumn: dim_orders_flag.channel_name
-	toColumn: channels.'channel name'
-
 relationship 3729d478-de42-4c3f-b33a-836d9935558d
 	joinOnDateBehavior: datePartOnly
 	fromColumn: facts_sales.order_date
 	toColumn: LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551.Date
 
-relationship AutoDetected_8580e365-ac5c-4487-9dc7-2c1959ca2ce3
-	isActive: false
-	fromColumn: facts_sales.customer_id
-	toColumn: dim_customer.customer_id
-
-relationship AutoDetected_2dacf214-5c0a-47e0-a847-d3ee283827cf
+relationship b1f760e8-bd55-9a99-61e0-8a33cf4707bd
 	fromColumn: facts_sales.products_key
 	toColumn: dim_products.product_key
 
-relationship AutoDetected_02377edd-6642-4b27-a9f1-f9a84211c796
-	fromColumn: dim_customer.city_name
-	toColumn: dim_geo.CityName
+relationship b9928b6d-c0c4-8411-9dd9-0f8ecfe87875
+	fromColumn: facts_sales.orders_flag_key
+	toColumn: dim_orders_flag.flag_key
+
+relationship f580cd6c-0d57-a4f4-a602-6090a0729b73
+	fromColumn: facts_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 023dd81b-eea8-bafd-7065-bf7587f34dab
+	fromColumn: facts_sales.bill_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship b57d7b6c-6c06-617a-585c-16534f3e7b74
+	isActive: false
+	fromColumn: facts_sales.order_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship 0279b8b0-4f28-48d8-90a6-6d57dc6dc6d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_inventory.months
+	toColumn: LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b.Date
+
+relationship 9bb180ba-ecca-25e3-6060-cf4e37d0f19e
+	fromColumn: fact_inventory.product_key
+	toColumn: dim_products.product_key
 

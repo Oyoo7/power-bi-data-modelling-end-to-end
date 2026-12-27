@@ -84,7 +84,7 @@ table facts_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 00d24c77-e741-404b-b3ba-e29929ebe5fb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: customer_id
 
 		annotation SummarizationSetBy = Automatic
@@ -102,7 +102,7 @@ table facts_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 0b303f97-6ade-4dbe-ad32-0db0f6c04da4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: orders_flag_key
 
 		annotation SummarizationSetBy = Automatic
@@ -111,7 +111,7 @@ table facts_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: bdde6581-b44a-4581-b4ba-46199baf0224
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: bill_to_city_key
 
 		annotation SummarizationSetBy = Automatic
