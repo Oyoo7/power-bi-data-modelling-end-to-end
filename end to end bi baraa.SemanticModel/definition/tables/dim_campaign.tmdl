@@ -1,0 +1,88 @@
+table dim_campaign
+	lineageTag: 7890dde4-03d8-4f95-966b-10b3aac6005b
+
+	column campaign_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ec89cb6e-e79d-4d84-8af2-42efb1a84e35
+		summarizeBy: none
+		sourceColumn: campaign_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name
+		dataType: string
+		lineageTag: c1df478f-8a69-4dc6-b814-6bd8614914c9
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: c594e5d1-fcdb-403f-95f8-e6f044a97890
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 70fe827c-3365-4376-a390-e2e0747e4b41
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 818e2a76-4a36-42d6-babe-6e0a1c31e041
+			defaultHierarchy: LocalDateTable_5215701e-eefb-4f31-8448-a6b8f2a1a87b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 640d8691-b87f-4d97-a6d4-6856a561e0b3
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: f7d41b69-53e4-4a40-a14f-a86c20a0758c
+			defaultHierarchy: LocalDateTable_f2710127-5315-48d5-bea9-ba80866c0f7d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column budget
+		dataType: int64
+		formatString: 0
+		lineageTag: c43cc2b4-a59f-4f10-803f-80c95e555b77
+		summarizeBy: sum
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_campaign = m
+		mode: import
+		queryGroup: 02_dimension
+		source =
+				let
+				    Source = CAMPAIGN_LOG,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Date", "Impressions", "Clicks", "Spend"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"CampaignName"}),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index",{{"Index", "campaign_key"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"campaign_key", "CampaignName", "Channel", "StartDate", "EndDate", "Budget"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns",{{"CampaignName", "campaign_name"}, {"Channel", "channel"}, {"StartDate", "start_date"}, {"EndDate", "end_date"}, {"Budget", "budget"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

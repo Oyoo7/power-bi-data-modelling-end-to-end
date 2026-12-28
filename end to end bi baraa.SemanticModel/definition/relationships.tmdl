@@ -1,18 +1,3 @@
-relationship 507d29ec-08af-4b31-937c-ad70ff93ff7b
-	joinOnDateBehavior: datePartOnly
-	fromColumn: CAMPAIGN_LOG.StartDate
-	toColumn: LocalDateTable_5e1d4426-a06b-4dda-ab2d-a304962aa491.Date
-
-relationship b436aa62-470c-41cf-a78e-2b75f11f2c30
-	joinOnDateBehavior: datePartOnly
-	fromColumn: CAMPAIGN_LOG.EndDate
-	toColumn: LocalDateTable_70c4fd11-1b75-49a7-9e92-fcd56a4b1887.Date
-
-relationship 2af27e2b-1b1e-41ff-8475-e77126e12a78
-	joinOnDateBehavior: datePartOnly
-	fromColumn: CAMPAIGN_LOG.Date
-	toColumn: LocalDateTable_26dae7ad-32da-4df3-aa9f-9702317f80b1.Date
-
 relationship 77b59dd1-d24d-4d40-85fb-583298593d06
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'exchange_rates (2)'.Date
@@ -57,4 +42,31 @@ relationship 0279b8b0-4f28-48d8-90a6-6d57dc6dc6d9
 relationship 9bb180ba-ecca-25e3-6060-cf4e37d0f19e
 	fromColumn: fact_inventory.product_key
 	toColumn: dim_products.product_key
+
+relationship 818e2a76-4a36-42d6-babe-6e0a1c31e041
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_campaign.start_date
+	toColumn: LocalDateTable_5215701e-eefb-4f31-8448-a6b8f2a1a87b.Date
+
+relationship f7d41b69-53e4-4a40-a14f-a86c20a0758c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_campaign.end_date
+	toColumn: LocalDateTable_f2710127-5315-48d5-bea9-ba80866c0f7d.Date
+
+relationship ba9f77fc-358e-49d3-af50-45778dfdf8eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_campaign.date
+	toColumn: LocalDateTable_195814ea-ce88-4cf9-8d89-db527e3b3c03.Date
+
+relationship f6050df1-2982-844a-9d4a-5b295b4e433d
+	fromColumn: fact_promotion_coverage.product_key
+	toColumn: dim_products.product_key
+
+relationship 8c7e97ea-ef56-5b51-93d2-dc0d8a2cc149
+	fromColumn: fact_campaign.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship 6accc77c-e7e9-4e6c-877e-f875ea5fe084
+	fromColumn: fact_promotion_coverage.campaign_key
+	toColumn: dim_campaign.campaign_key
 

@@ -27,14 +27,9 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","dim_order (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","Sheet1 (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","facts_sales","fact_inventory"]
+annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","dim_order (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","Sheet1 (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","fact_promotion_coverage","facts_sales","fact_inventory","dim_campaign","fact_campaign"]
 
-ref table CAMPAIGN_LOG
 ref table DateTableTemplate_cf5efce6-7441-420f-b5da-7b0bd25a63c5
-ref table LocalDateTable_5e1d4426-a06b-4dda-ab2d-a304962aa491
-ref table LocalDateTable_70c4fd11-1b75-49a7-9e92-fcd56a4b1887
-ref table LocalDateTable_26dae7ad-32da-4df3-aa9f-9702317f80b1
-ref table 'campaign_skus (2)'
 ref table dim_customer
 ref table 'dim_order (2)'
 ref table 'exchange_rates (2)'
@@ -54,6 +49,12 @@ ref table LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551
 ref table dim_geo
 ref table fact_inventory
 ref table LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b
+ref table fact_promotion_coverage
+ref table dim_campaign
+ref table LocalDateTable_5215701e-eefb-4f31-8448-a6b8f2a1a87b
+ref table LocalDateTable_f2710127-5315-48d5-bea9-ba80866c0f7d
+ref table fact_campaign
+ref table LocalDateTable_195814ea-ce88-4cf9-8d89-db527e3b3c03
 
 ref cultureInfo en-US
 

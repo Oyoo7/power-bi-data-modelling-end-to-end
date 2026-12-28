@@ -1,0 +1,46 @@
+table fact_promotion_coverage
+	lineageTag: 07d49949-b6e0-4c84-a229-2ffeebaba7ae
+
+	column campaign_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b570ff-adbe-417c-92ed-39e4dab4732e
+		summarizeBy: none
+		sourceColumn: campaign_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1388ce48-e9f6-416b-a046-5f7eb3b0114c
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_promotion_coverage = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				    Source = #"campaign_skus (2)",
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CampaignName", type text}, {"PromotedSKUs", type text}}),
+				    #"Split Column by Delimiter" = Table.ExpandListColumn(Table.TransformColumns(#"Changed Type", {{"PromotedSKUs", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), let itemType = (type nullable text) meta [Serialized.Text = true] in type {itemType}}}), "PromotedSKUs"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"PromotedSKUs", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type1",{{"PromotedSKUs", Text.Trim, type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Trimmed Text", {"CampaignName"}, dim_campaign, {"campaign_name"}, "dim_campaign", JoinKind.LeftOuter),
+				    #"Expanded dim_campaign" = Table.ExpandTableColumn(#"Merged Queries", "dim_campaign", {"campaign_key"}, {"dim_campaign.campaign_key"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded dim_campaign", {"PromotedSKUs"}, dim_products, {"product_code"}, "dim_products", JoinKind.LeftOuter),
+				    #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged Queries1", "dim_products", {"product_key"}, {"dim_products.product_key"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Expanded dim_products",{"dim_campaign.campaign_key", "dim_products.product_key", "CampaignName", "PromotedSKUs"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_campaign.campaign_key", "campaign_key"}, {"dim_products.product_key", "product_key"}, {"CampaignName", "campaign_name"}, {"PromotedSKUs", "promotedskus"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"campaign_name", "promotedskus"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
