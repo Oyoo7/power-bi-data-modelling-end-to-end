@@ -27,34 +27,30 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","dim_order (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","Sheet1 (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","fact_promotion_coverage","facts_sales","fact_inventory","dim_campaign","fact_campaign"]
+annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","fact_promotion_coverage","facts_sales","fact_inventory","dim_campaign","fact_campaign","fact_order_process","fact_sales_targets"]
 
 ref table DateTableTemplate_cf5efce6-7441-420f-b5da-7b0bd25a63c5
 ref table dim_customer
-ref table 'dim_order (2)'
-ref table 'exchange_rates (2)'
-ref table LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d
-ref table 'INVOICES (2)'
-ref table LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf
-ref table 'invoice_lines (2)'
-ref table 'payments (2)'
-ref table 'sales_targets (2)'
 ref table 'security (2)'
-ref table 'Sheet1 (2)'
-ref table 'shipments (2)'
 ref table dim_products
 ref table dim_orders_flag
 ref table facts_sales
-ref table LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551
 ref table dim_geo
 ref table fact_inventory
-ref table LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b
 ref table fact_promotion_coverage
 ref table dim_campaign
 ref table LocalDateTable_5215701e-eefb-4f31-8448-a6b8f2a1a87b
 ref table LocalDateTable_f2710127-5315-48d5-bea9-ba80866c0f7d
 ref table fact_campaign
 ref table LocalDateTable_195814ea-ce88-4cf9-8d89-db527e3b3c03
+ref table fact_order_process
+ref table LocalDateTable_db0b0521-099b-4882-9669-90ea4a11d82c
+ref table LocalDateTable_02b9b6f5-12e5-40c4-a7c8-8c209075bf46
+ref table LocalDateTable_5c471119-2bd8-4c7d-96a8-0dd2da0d942e
+ref table LocalDateTable_63c49e0c-82a4-46aa-aa91-eb0a1f779550
+ref table fact_sales_targets
+ref table LocalDateTable_4734086b-51b8-4b28-93c9-b635af0e1151
+ref table dim_date
 
 ref cultureInfo en-US
 

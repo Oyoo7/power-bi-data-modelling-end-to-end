@@ -28,7 +28,7 @@ table dim_campaign
 
 	column start_date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: 70fe827c-3365-4376-a390-e2e0747e4b41
 		summarizeBy: none
 		sourceColumn: start_date
@@ -42,9 +42,11 @@ table dim_campaign
 
 		annotation UnderlyingDateTimeDataType = Date
 
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
 	column end_date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: 640d8691-b87f-4d97-a6d4-6856a561e0b3
 		summarizeBy: none
 		sourceColumn: end_date
@@ -57,6 +59,8 @@ table dim_campaign
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column budget
 		dataType: int64

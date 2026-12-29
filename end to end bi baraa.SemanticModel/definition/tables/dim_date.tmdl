@@ -1,0 +1,34 @@
+table dim_date
+	lineageTag: 560eee63-bae3-46ca-b708-5ec35ec373d9
+
+	column Date
+		formatString: yyyy-mm-dd
+		lineageTag: d8e80008-ab05-4f8d-9c40-42cb54b4ae71
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column year = YEAR(dim_date[Date])
+		formatString: 0
+		lineageTag: ed5eecb4-9190-429a-973f-4f90ad22ef1b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column month = MONTH(dim_date[Date])
+		formatString: 0
+		lineageTag: 8a64b1d9-41a7-4872-b4ec-73f88b664bad
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = 07d90fbdc6aa4824a0cdbbfd747e9919
+

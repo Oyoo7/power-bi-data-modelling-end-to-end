@@ -1,0 +1,138 @@
+table fact_order_process
+	lineageTag: 46863cd9-7f85-452e-941f-aeaefe2d8afd
+
+	column order_id
+		dataType: string
+		lineageTag: b5cf5077-79b9-44fb-8871-ffc32638e0f7
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d8f97be-f024-4ca2-8e9a-e68c982401a3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bd0d13d4-df70-4aaa-8e15-b481520edd3f
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column shipment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 71331428-4320-449d-8139-fd72cdefd2e3
+		summarizeBy: none
+		sourceColumn: shipment_date
+
+		variation Variation
+			isDefault
+			relationship: 534ce183-a98a-4b16-b927-d0983cda9511
+			defaultHierarchy: LocalDateTable_db0b0521-099b-4882-9669-90ea4a11d82c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column delivery_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 52976840-ba68-4ea1-af02-c974ae83a479
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 48f84655-d287-4121-beaf-d181bf4b6da5
+			defaultHierarchy: LocalDateTable_02b9b6f5-12e5-40c4-a7c8-8c209075bf46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column invoice_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 33c46db8-5c28-4de2-b3ea-95a633ed4713
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		variation Variation
+			isDefault
+			relationship: 97631770-157f-4e0f-8432-c86b5546d8db
+			defaultHierarchy: LocalDateTable_5c471119-2bd8-4c7d-96a8-0dd2da0d942e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column payment_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 70144a3f-81fa-46ea-84b6-84a2e1caa721
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: bcd2691f-179e-45e9-bb1b-1a66dcbd11bd
+			defaultHierarchy: LocalDateTable_63c49e0c-82a4-46aa-aa91-eb0a1f779550.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition fact_order_process = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				    Source = orders,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"CustomerCity", "RegionName", "ShipToCity", "BillToCity", "OrderTotal", "OrderChannel", "Status", "Priority"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Columns", {"CustomerName"}, dim_customer, {"customer_name"}, "dim_customer", JoinKind.LeftOuter),
+				    #"Expanded dim_customer" = Table.ExpandTableColumn(#"Merged Queries", "dim_customer", {"customer_id"}, {"dim_customer.customer_id"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Expanded dim_customer",{"CustomerName"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Columns1",{"OrderID", "dim_customer.customer_id", "OrderDate"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"dim_customer.customer_id", "customer_id"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns", {"OrderID"}, #"shipments (2)", {"OrderID"}, "shipments (2)", JoinKind.LeftOuter),
+				    #"Expanded shipments (2)" = Table.ExpandTableColumn(#"Merged Queries1", "shipments (2)", {"ShipmentID", "ShipDate", "DeliveryDate"}, {"shipments (2).ShipmentID", "shipments (2).ShipDate", "shipments (2).DeliveryDate"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded shipments (2)",{{"shipments (2).ShipmentID", "shipment_id"}, {"shipments (2).ShipDate", "shipment_date"}, {"shipments (2).DeliveryDate", "delivery_date"}}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Renamed Columns1",{"shipment_id"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Removed Columns2", {"OrderID"}, #"INVOICES (2)", {"OrderID"}, "INVOICES (2)", JoinKind.LeftOuter),
+				    #"Expanded INVOICES (2)" = Table.ExpandTableColumn(#"Merged Queries2", "INVOICES (2)", {"InvoiceDate", "Amount"}, {"INVOICES (2).InvoiceDate", "INVOICES (2).Amount"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Expanded INVOICES (2)",{{"INVOICES (2).InvoiceDate", "invoice_date"}, {"INVOICES (2).Amount", "invoice_amount"}}),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Renamed Columns2",{"invoice_amount"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Removed Columns3", {"OrderID"}, #"INVOICES (2)", {"OrderID"}, "INVOICES (2)", JoinKind.LeftOuter),
+				    #"Expanded INVOICES (2)1" = Table.ExpandTableColumn(#"Merged Queries3", "INVOICES (2)", {"InvoiceID"}, {"INVOICES (2).InvoiceID"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded INVOICES (2)1",{{"INVOICES (2).InvoiceID", "invoice_id"}}),
+				    #"Merged Queries4" = Table.NestedJoin(#"Renamed Columns3", {"invoice_id"}, #"payments (2)", {"InvoiceID"}, "payments (2)", JoinKind.LeftOuter),
+				    #"Expanded payments (2)" = Table.ExpandTableColumn(#"Merged Queries4", "payments (2)", {"PayDate", "Amount"}, {"payments (2).PayDate", "payments (2).Amount"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Expanded payments (2)",{{"payments (2).PayDate", "payment_date"}, {"payments (2).Amount", "amount_paid"}}),
+				    #"Removed Columns4" = Table.RemoveColumns(#"Renamed Columns4",{"amount_paid", "invoice_id"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns4",{{"OrderDate", "order_date"}, {"OrderID", "order_id"}})
+				in
+				    #"Renamed Columns5"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

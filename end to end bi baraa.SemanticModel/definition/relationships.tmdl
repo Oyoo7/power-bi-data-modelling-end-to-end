@@ -1,18 +1,3 @@
-relationship 77b59dd1-d24d-4d40-85fb-583298593d06
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'exchange_rates (2)'.Date
-	toColumn: LocalDateTable_0c9a0855-0119-45fb-9d8d-a58d7aa5c30d.Date
-
-relationship 03c4e88b-44e9-4846-be0a-18b5caae170d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'INVOICES (2)'.InvoiceDate
-	toColumn: LocalDateTable_e850abc0-1d35-4812-9f44-10df82f6f6cf.Date
-
-relationship 3729d478-de42-4c3f-b33a-836d9935558d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: facts_sales.order_date
-	toColumn: LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551.Date
-
 relationship b1f760e8-bd55-9a99-61e0-8a33cf4707bd
 	fromColumn: facts_sales.products_key
 	toColumn: dim_products.product_key
@@ -33,11 +18,6 @@ relationship b57d7b6c-6c06-617a-585c-16534f3e7b74
 	isActive: false
 	fromColumn: facts_sales.order_to_city_key
 	toColumn: dim_geo.geo_key
-
-relationship 0279b8b0-4f28-48d8-90a6-6d57dc6dc6d9
-	joinOnDateBehavior: datePartOnly
-	fromColumn: fact_inventory.months
-	toColumn: LocalDateTable_828fe824-415a-4123-b16c-e1527cb42e1b.Date
 
 relationship 9bb180ba-ecca-25e3-6060-cf4e37d0f19e
 	fromColumn: fact_inventory.product_key
@@ -69,4 +49,66 @@ relationship 8c7e97ea-ef56-5b51-93d2-dc0d8a2cc149
 relationship 6accc77c-e7e9-4e6c-877e-f875ea5fe084
 	fromColumn: fact_promotion_coverage.campaign_key
 	toColumn: dim_campaign.campaign_key
+
+relationship 534ce183-a98a-4b16-b927-d0983cda9511
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_process.shipment_date
+	toColumn: LocalDateTable_db0b0521-099b-4882-9669-90ea4a11d82c.Date
+
+relationship 48f84655-d287-4121-beaf-d181bf4b6da5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_process.delivery_date
+	toColumn: LocalDateTable_02b9b6f5-12e5-40c4-a7c8-8c209075bf46.Date
+
+relationship 97631770-157f-4e0f-8432-c86b5546d8db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_process.invoice_date
+	toColumn: LocalDateTable_5c471119-2bd8-4c7d-96a8-0dd2da0d942e.Date
+
+relationship bcd2691f-179e-45e9-bb1b-1a66dcbd11bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_process.payment_date
+	toColumn: LocalDateTable_63c49e0c-82a4-46aa-aa91-eb0a1f779550.Date
+
+relationship e87c82a8-c0ab-3f6a-d340-117045148d38
+	fromColumn: fact_order_process.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship dab74fb2-4192-4cc9-b107-d0aa73a10d95
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sales_targets.period
+	toColumn: LocalDateTable_4734086b-51b8-4b28-93c9-b635af0e1151.Date
+
+relationship AutoDetected_81b5813a-827e-4ff4-aaab-a970dd102ca3
+	fromColumn: dim_customer.region_name
+	toColumn: 'security (2)'.Region
+
+relationship AutoDetected_daff5712-ae98-410a-b4b9-226784b44862
+	isActive: false
+	fromColumn: dim_geo.region_name
+	toColumn: 'security (2)'.Region
+
+relationship 10abccec-4d86-80ca-9ee9-a2371741975d
+	fromColumn: fact_order_process.order_date
+	toColumn: dim_date.Date
+
+relationship 3ceb810e-84c1-744a-26ce-d12b54d4ca75
+	fromColumn: facts_sales.order_date
+	toColumn: dim_date.Date
+
+relationship 9c331231-ff4a-7624-fe0b-7a421c0b6219
+	fromColumn: fact_inventory.months
+	toColumn: dim_date.Date
+
+relationship d3a9cdcb-9154-b1ec-08ad-4b6da2736c80
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_date.Date
+	toColumn: fact_campaign.date
+
+relationship cb9207b2-ca41-2b91-0a9a-f0926972721f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_date.Date
+	toColumn: fact_sales_targets.period
 

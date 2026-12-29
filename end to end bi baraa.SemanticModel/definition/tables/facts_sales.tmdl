@@ -68,17 +68,14 @@ table facts_sales
 
 	column order_date
 		dataType: dateTime
-		formatString: General Date
+		formatString: yyyy-mm-dd
 		lineageTag: 0e8f2e1c-8fcb-4bd2-b98f-fee03904532c
 		summarizeBy: none
 		sourceColumn: order_date
 
-		variation Variation
-			isDefault
-			relationship: 3729d478-de42-4c3f-b33a-836d9935558d
-			defaultHierarchy: LocalDateTable_22472e26-2f1d-4542-8574-15cefe318551.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column customer_id
 		dataType: int64
@@ -120,10 +117,10 @@ table facts_sales
 		dataType: int64
 		formatString: 0
 		lineageTag: 5c179ed0-091d-4652-878c-4ed6fe6f285a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_to_city_key
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition facts_sales = m
 		mode: import

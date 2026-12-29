@@ -12,7 +12,7 @@ table fact_campaign
 
 	column date
 		dataType: dateTime
-		formatString: Long Date
+		formatString: yyyy-mm-dd
 		lineageTag: 39aac83e-43c8-4681-afc7-f2e49aa32eab
 		summarizeBy: none
 		sourceColumn: date
@@ -25,6 +25,8 @@ table fact_campaign
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column impressions
 		dataType: int64
