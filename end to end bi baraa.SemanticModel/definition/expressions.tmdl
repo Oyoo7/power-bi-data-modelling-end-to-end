@@ -310,3 +310,19 @@ expression 'sales_targets (2)' =
 
 	annotation PBI_ResultType = Table
 
+expression 'security (2)' =
+		let
+		    Source = Excel.Workbook(File.Contents("D:\powerbi\powerbi-ultimate-course\project_nightmare_datamodel\dataset.xlsx"), null, true),
+		    security_Sheet = Source{[Item="security",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(security_Sheet, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"UserEmail", type text}, {"Region", type text}}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"UserEmail", "user_email"}, {"Region", "region"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 24d27a51-d5d9-418c-8e74-e8bbac7bf861
+	queryGroup: 01_stage
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

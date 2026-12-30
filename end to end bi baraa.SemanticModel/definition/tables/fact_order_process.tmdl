@@ -101,6 +101,13 @@ table fact_order_process
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
+	column order_to_pay = DATEDIFF(fact_order_process[order_date],fact_order_process[payment_date],DAY)
+		formatString: 0
+		lineageTag: b5fa73ed-2588-4aa0-9e28-7406d547ab7f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fact_order_process = m
 		mode: import
 		queryGroup: 03_facts

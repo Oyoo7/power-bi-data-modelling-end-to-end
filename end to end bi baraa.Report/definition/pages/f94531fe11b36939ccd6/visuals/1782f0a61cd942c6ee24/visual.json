@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1782f0a61cd942c6ee24",
+  "position": {
+    "x": 1221.2692298265242,
+    "y": 0,
+    "z": 2,
+    "height": 538.58681861173272,
+    "width": 342.99476343168237
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "-measures"
+                    }
+                  },
+                  "Property": "total_orders"
+                }
+              },
+              "queryRef": "-measures.total_orders",
+              "nativeQueryRef": "total_orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "-measures"
+                    }
+                  },
+                  "Property": "active_customers"
+                }
+              },
+              "queryRef": "-measures.active_customers",
+              "nativeQueryRef": "active_customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "-measures"
+                    }
+                  },
+                  "Property": "base_customers"
+                }
+              },
+              "queryRef": "-measures.base_customers",
+              "nativeQueryRef": "base_customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b48f240f34d0718e0ba5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "-measures"
+              }
+            },
+            "Property": "total_orders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a16a118d4a001d42a1c6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "-measures"
+              }
+            },
+            "Property": "active_customers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "59bed785ea508e657e57",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "-measures"
+              }
+            },
+            "Property": "base_customers"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

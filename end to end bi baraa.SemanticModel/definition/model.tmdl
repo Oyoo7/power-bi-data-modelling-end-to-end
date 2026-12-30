@@ -27,11 +27,10 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","fact_promotion_coverage","facts_sales","fact_inventory","dim_campaign","fact_campaign","fact_order_process","fact_sales_targets"]
+annotation PBI_QueryOrder = ["CAMPAIGN_LOG","campaign_skus (2)","cities (2)","dim_geo","dim_customer","customer_contacts (2)","exchange_rates (2)","inventory (2)","order_line_items (2)","INVOICES (2)","ORDERS_2025 (2)","ORDERS_2026 (2)","invoice_lines (2)","payments (2)","products (2)","regions (2)","sales_targets (2)","security (2)","shipments (2)","subcategories (2)","user_details (2)","Address (2)","dim_products","orders","dim_orders_flag","channels","fact_promotion_coverage","facts_sales","fact_inventory","dim_campaign","fact_campaign","fact_order_process","fact_sales_targets","security"]
 
 ref table DateTableTemplate_cf5efce6-7441-420f-b5da-7b0bd25a63c5
 ref table dim_customer
-ref table 'security (2)'
 ref table dim_products
 ref table dim_orders_flag
 ref table facts_sales
@@ -51,6 +50,10 @@ ref table LocalDateTable_63c49e0c-82a4-46aa-aa91-eb0a1f779550
 ref table fact_sales_targets
 ref table LocalDateTable_4734086b-51b8-4b28-93c9-b635af0e1151
 ref table dim_date
+ref table -measures
+ref table security
+
+ref role regional_access
 
 ref cultureInfo en-US
 

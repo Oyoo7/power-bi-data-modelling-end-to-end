@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "854442ce208cc5b38c45",
+  "position": {
+    "x": 973.473202236499,
+    "y": 679,
+    "z": 3,
+    "height": 300,
+    "width": 300
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "-measures"
+                    }
+                  },
+                  "Property": "avg_order_to pay"
+                }
+              },
+              "queryRef": "-measures.avg_order_to pay",
+              "nativeQueryRef": "avg_order_to pay"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "59e22bc20da2016a83e0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "-measures"
+              }
+            },
+            "Property": "avg_order_to pay"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

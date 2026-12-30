@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5962486765dd958e3bc3",
+  "position": {
+    "x": 973.473202236499,
+    "y": 0,
+    "z": 5,
+    "height": 538.58681861173272,
+    "width": 300
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "facts_sales"
+                    }
+                  },
+                  "Property": "order_to_city_key"
+                }
+              },
+              "queryRef": "facts_sales.order_to_city_key",
+              "nativeQueryRef": "order_to_city_key"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ce6270b198d490d0b1e0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "facts_sales"
+              }
+            },
+            "Property": "order_to_city_key"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

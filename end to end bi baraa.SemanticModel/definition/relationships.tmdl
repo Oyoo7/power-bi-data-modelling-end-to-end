@@ -79,15 +79,6 @@ relationship dab74fb2-4192-4cc9-b107-d0aa73a10d95
 	fromColumn: fact_sales_targets.period
 	toColumn: LocalDateTable_4734086b-51b8-4b28-93c9-b635af0e1151.Date
 
-relationship AutoDetected_81b5813a-827e-4ff4-aaab-a970dd102ca3
-	fromColumn: dim_customer.region_name
-	toColumn: 'security (2)'.Region
-
-relationship AutoDetected_daff5712-ae98-410a-b4b9-226784b44862
-	isActive: false
-	fromColumn: dim_geo.region_name
-	toColumn: 'security (2)'.Region
-
 relationship 10abccec-4d86-80ca-9ee9-a2371741975d
 	fromColumn: fact_order_process.order_date
 	toColumn: dim_date.Date
@@ -111,4 +102,8 @@ relationship cb9207b2-ca41-2b91-0a9a-f0926972721f
 	fromCardinality: one
 	fromColumn: dim_date.Date
 	toColumn: fact_sales_targets.period
+
+relationship e4bea304-6fd3-f730-5f08-8666b8d79270
+	fromColumn: dim_customer.region_name
+	toColumn: security.region
 

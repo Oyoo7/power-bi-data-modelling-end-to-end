@@ -1,0 +1,32 @@
+table security
+	lineageTag: e8196566-be55-4b57-9b0f-c2ac0d5a5286
+
+	column user_email
+		dataType: string
+		lineageTag: ce06df9e-60a8-4b81-8e55-09833c70a3a2
+		summarizeBy: none
+		sourceColumn: user_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 59746453-c32e-4f09-a26a-329e4295b620
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition security = m
+		mode: import
+		queryGroup: 04_support
+		source =
+				let
+				    Source = #"security (2)"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
